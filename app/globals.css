@@ -1,0 +1,732 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ themes
+   Light (champagne luxury) is the default experience. Dark (obsidian gold)
+   overrides the same semantic tokens, so every component adapts through CSS
+   variables instead of duplicating the whole site. */
+
+:root {
+  color-scheme: light;
+
+  --page: #faf8f2;
+  --page-soft: #f1ebdd;
+  --card: #ffffff;
+  --text-primary: #191713;
+  /* Darkened from #77716a so secondary copy clears WCAG AA (4.5:1) on the
+     champagne page background at small sizes. */
+  --text-secondary: #6b655d;
+  --gold: #b58a38;
+  /* AA-safe on both the champagne page and the soft section background. */
+  --gold-bright: #7d5b1d;
+  --gold-deep: #8a6524;
+  --champagne: #e8d5a5;
+  --on-gold: #14110c;
+  --danger: #a8502c;
+
+  --line: rgba(181, 138, 56, 0.2);
+  --line-soft: rgba(181, 138, 56, 0.1);
+  --line-strong: rgba(181, 138, 56, 0.34);
+
+  --veil: rgba(255, 255, 255, 0.55);
+  --veil-soft: rgba(255, 255, 255, 0.34);
+  --veil-strong: rgba(255, 255, 255, 0.8);
+
+  --star-empty: rgba(25, 23, 19, 0.16);
+  --star-fill: #b58a38;
+
+  --gold-gradient: linear-gradient(
+    98deg,
+    #8a6524 0%,
+    #c79b45 28%,
+    #b58a38 50%,
+    #d8b264 70%,
+    #8a6524 100%
+  );
+  --gold-rule: linear-gradient(
+    90deg,
+    transparent,
+    rgba(181, 138, 56, 0.55) 20%,
+    rgba(181, 138, 56, 0.26) 50%,
+    rgba(181, 138, 56, 0.55) 80%,
+    transparent
+  );
+  --sheen-rule: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.95),
+    transparent
+  );
+
+  --glass-a: rgba(255, 255, 255, 0.9);
+  --glass-b: rgba(255, 255, 255, 0.62);
+  --glass-c: rgba(255, 253, 247, 0.82);
+  --glass-glow: rgba(232, 213, 165, 0.5);
+  --glass-edge: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 30px 60px -32px rgba(96, 72, 34, 0.28);
+
+  --vignette-inner: rgba(250, 248, 242, 0.12);
+  --vignette-outer: rgba(241, 235, 221, 0.72);
+  --float-shadow: 0 24px 50px -26px rgba(96, 72, 34, 0.3);
+  --grain-opacity: 0.03;
+  --eyebrow: #7a5a20;
+  --logo-filter: brightness(0) saturate(0);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page: #080806;
+  --page-soft: #11100d;
+  --card: #181611;
+  --text-primary: #f5f0e5;
+  --text-secondary: #a9a194;
+  --gold: #c9a34e;
+  --gold-bright: #f2d99b;
+  --gold-deep: #a67c2c;
+  --champagne: #f2d99b;
+  --on-gold: #14110c;
+  --danger: #e8b092;
+
+  --line: rgba(201, 163, 78, 0.22);
+  --line-soft: rgba(201, 163, 78, 0.14);
+  --line-strong: rgba(201, 163, 78, 0.36);
+
+  --veil: rgba(255, 255, 255, 0.045);
+  --veil-soft: rgba(255, 255, 255, 0.025);
+  --veil-strong: rgba(255, 255, 255, 0.08);
+
+  --star-empty: rgba(236, 230, 217, 0.18);
+  --star-fill: #e6c179;
+
+  --gold-gradient: linear-gradient(
+    98deg,
+    #a67c2c 0%,
+    #f7e8c6 26%,
+    #d8b264 48%,
+    #f4dc9f 68%,
+    #a67c2c 100%
+  );
+  --gold-rule: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 163, 78, 0.55) 20%,
+    rgba(244, 220, 159, 0.26) 50%,
+    rgba(201, 163, 78, 0.55) 80%,
+    transparent
+  );
+  --sheen-rule: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 246, 222, 0.75),
+    transparent
+  );
+
+  --glass-a: rgba(255, 255, 255, 0.085);
+  --glass-b: rgba(255, 255, 255, 0.022);
+  --glass-c: rgba(255, 255, 255, 0.052);
+  --glass-glow: rgba(247, 232, 198, 0.09);
+  --glass-edge: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 32px 70px -28px rgba(0, 0, 0, 0.95);
+
+  --vignette-inner: rgba(5, 4, 3, 0.55);
+  --vignette-outer: rgba(5, 4, 3, 0.92);
+  --float-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.9);
+  --grain-opacity: 0.04;
+  --eyebrow: rgba(216, 178, 100, 0.82);
+  --logo-filter: none;
+}
+
+@theme inline {
+  --color-ink: var(--page);
+  --color-obsidian: var(--page-soft);
+  --color-charcoal: var(--card);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-deep: var(--gold-deep);
+  --color-champagne: var(--champagne);
+  --color-bone: var(--text-primary);
+  --color-ash: var(--text-secondary);
+  --color-on-gold: var(--on-gold);
+  --color-danger: var(--danger);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-line-strong: var(--line-strong);
+  --color-veil: var(--veil);
+  --color-veil-soft: var(--veil-soft);
+  --color-veil-strong: var(--veil-strong);
+
+  /* Playfair Display replaces Instrument Serif: Instrument Serif ships a single
+     400 weight, so "bold" headings could only be faked by the browser. */
+  --font-display: var(--font-playfair), "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--line-soft);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--page);
+    transition: background-color 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body {
+    background-color: var(--page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    transition:
+      background-color 600ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Theme changes glide instead of flashing. Utility transitions (hover
+     effects) set their own properties later and win. */
+  body *,
+  body *::before,
+  body *::after {
+    transition-property: background-color, border-color, color, box-shadow,
+      fill, stroke;
+    transition-duration: 600ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: var(--on-gold);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ---------- Brand surfaces ---------- */
+
+.glass {
+  position: relative;
+  background:
+    linear-gradient(
+      155deg,
+      var(--glass-a) 0%,
+      var(--glass-b) 42%,
+      var(--glass-c) 100%
+    ),
+    radial-gradient(120% 140% at 12% 0%, var(--glass-glow), transparent 55%);
+  border: 1px solid var(--line);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.02),
+    var(--glass-shadow);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+
+.glass-gold {
+  border-color: var(--line-strong);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    var(--glass-shadow),
+    0 0 0 1px var(--line-soft);
+}
+
+.glass-edge::after {
+  content: "";
+  position: absolute;
+  inset-inline: 18%;
+  top: -1px;
+  height: 1px;
+  background: var(--sheen-rule);
+  pointer-events: none;
+}
+
+.hairline {
+  height: 1px;
+  width: 100%;
+  background: var(--gold-rule);
+}
+
+.text-gold-gradient {
+  background-image: var(--gold-gradient);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gold-gradient-sheen {
+  animation: gold-sheen 12s ease-in-out infinite;
+}
+
+@keyframes gold-sheen {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.brand-logo {
+  filter: var(--logo-filter);
+  transition: filter 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shadow-float {
+  box-shadow: var(--float-shadow);
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+.vignette {
+  background: radial-gradient(
+    70% 60% at 50% 40%,
+    transparent 0%,
+    var(--vignette-inner) 55%,
+    var(--vignette-outer) 100%
+  );
+}
+
+.gold-glow {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--gold) 26%, transparent),
+    color-mix(in oklab, var(--gold) 8%, transparent) 55%,
+    transparent 100%
+  );
+  filter: blur(40px);
+}
+
+.eyebrow {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+.link-underline {
+  background-image: linear-gradient(90deg, var(--gold), var(--champagne));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+.section-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.section-shell::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line), transparent);
+  z-index: 1;
+}
+
+.mask-fade-r {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 86%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 86%,
+    transparent
+  );
+}
+
+/* ---------- Hero 3D backdrop ---------- */
+
+/* The champagne studio is brighter than the dark one, so the sculpture sits
+   back a little on small screens where it shares space with the headline. */
+.hero-visual {
+  opacity: 0.42;
+}
+
+[data-theme="dark"] .hero-visual {
+  opacity: 0.7;
+}
+
+@media (min-width: 1024px) {
+  .hero-visual {
+    opacity: 0.92;
+  }
+
+  [data-theme="dark"] .hero-visual {
+    opacity: 1;
+  }
+}
+
+.hero-halo {
+  background: radial-gradient(
+    circle at 50% 45%,
+    color-mix(in oklab, var(--gold) 24%, transparent),
+    color-mix(in oklab, var(--gold) 8%, transparent) 45%,
+    transparent 68%
+  );
+}
+
+.hero-halo-core {
+  background: radial-gradient(
+    circle at 50% 45%,
+    color-mix(in oklab, var(--gold) 42%, transparent),
+    var(--page) 72%
+  );
+}
+
+.hero-contact {
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(72, 54, 26, 0.34),
+    transparent 70%
+  );
+}
+
+[data-theme="dark"] .hero-contact {
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(0, 0, 0, 0.55),
+    transparent 70%
+  );
+}
+
+/* Photography keeps its dark studio grade in both themes, so caption text on
+   images stays light. */
+.image-fade {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 7, 5, 0.08) 0%,
+    transparent 35%,
+    rgba(8, 7, 5, 0.78) 100%
+  );
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 46s linear infinite;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.03);
+  }
+}
+
+.animate-drift {
+  animation: drift 16s ease-in-out infinite;
+}
+
+.cursor-none,
+.cursor-none * {
+  cursor: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-drift,
+  .text-gold-gradient-sheen {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ type scale
+   One scale for the whole site. Sizes are fluid between a mobile floor and a
+   desktop ceiling, weights are real (the display face is variable), and the
+   layer below re-points the old one-off sizes at these tokens. Nothing here
+   uses !important: `@layer typography` is declared after Tailwind's utilities,
+   so these rules win on layer order alone. */
+
+:root {
+  /* Headings */
+  --fs-hero: clamp(2.375rem, 1.55rem + 3.3vw, 4rem); /* 38 → 64 */
+  --fs-h1: clamp(1.9375rem, 1.5rem + 2vw, 3rem); /* 31 → 48 */
+  --fs-h2: clamp(1.5625rem, 1.3rem + 1.1vw, 2.25rem); /* 25 → 36 */
+  --fs-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem); /* 20 → 24 */
+  --fs-h4: clamp(1.1875rem, 1.14rem + 0.22vw, 1.375rem); /* 19 → 22 */
+
+  /* Copy */
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.1875rem); /* 18 → 19 */
+  --fs-body: clamp(1.0625rem, 1.03rem + 0.16vw, 1.125rem); /* 17 → 18 */
+  --fs-small: clamp(0.9375rem, 0.92rem + 0.1vw, 1rem); /* 15 → 16 */
+  --fs-label: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem); /* 13 → 14 */
+  --fs-btn: clamp(1rem, 0.95rem + 0.15vw, 1.125rem); /* 16 → 18 */
+  --fs-nav: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem); /* 16 → 17 */
+
+  /* Weights */
+  --fw-hero: 700;
+  --fw-h1: 700;
+  --fw-h2: 650;
+  --fw-h3: 600;
+  --fw-h4: 600;
+  --fw-body: 400;
+  --fw-label: 600;
+  --fw-btn: 600;
+  --fw-nav: 550;
+}
+
+body {
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  font-weight: var(--fw-body);
+}
+
+/* Navigation items sit outside the heading scale. */
+.type-nav {
+  font-size: var(--fs-nav);
+  font-weight: var(--fw-nav);
+  letter-spacing: 0.005em;
+  text-transform: none;
+}
+
+/* Telugu glyphs carry more internal detail than Latin, so they need a little
+   more size and line-height to read at the same comfort level. */
+[lang="te"] {
+  font-size: 1.06em;
+  line-height: 1.8;
+}
+
+@layer typography {
+  /* Headings take the scale even where an old utility set a smaller size:
+     `[class]` lifts specificity above a single utility class. */
+  h1,
+  h1[class] {
+    font-size: var(--fs-h1);
+    font-weight: var(--fw-h1);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  h2,
+  h2[class] {
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-h2);
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+  }
+
+  h3,
+  h3[class] {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-h3);
+    line-height: 1.3;
+  }
+
+  h4,
+  h4[class],
+  h5,
+  h5[class],
+  h6,
+  h6[class] {
+    font-size: var(--fs-h4);
+    font-weight: var(--fw-h4);
+    line-height: 1.35;
+  }
+
+  /* Declared after the h1 rule so the homepage hero wins the tie. */
+  h1.type-hero,
+  .type-hero {
+    font-size: var(--fs-hero);
+    font-weight: var(--fw-hero);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+  }
+
+  /* ---- Micro labels (were 8.3–9.6px) ---- */
+  .text-\[0\.52rem\],
+  .text-\[0\.55rem\],
+  .text-\[0\.58rem\],
+  .text-\[0\.6rem\] {
+    font-size: var(--fs-label);
+    line-height: 1.45;
+    font-weight: var(--fw-label);
+  }
+
+  /* ---- Buttons (were 9.9–10.9px) ---- */
+  .text-\[0\.62rem\],
+  .text-\[0\.66rem\],
+  .text-\[0\.68rem\] {
+    font-size: var(--fs-btn);
+    line-height: 1.3;
+    font-weight: var(--fw-btn);
+  }
+
+  /* ---- Supporting text (were 11.2–12.8px) ---- */
+  .text-\[0\.7rem\],
+  .text-\[0\.72rem\],
+  .text-\[0\.75rem\],
+  .text-\[0\.78rem\],
+  .text-\[0\.8rem\] {
+    font-size: var(--fs-small);
+    line-height: 1.6;
+  }
+
+  /* ---- Body copy (were 13.1–16px) ---- */
+  .text-\[0\.82rem\],
+  .text-\[0\.84rem\],
+  .text-\[0\.85rem\],
+  .text-\[0\.86rem\],
+  .text-\[0\.88rem\],
+  .text-\[0\.89rem\],
+  .text-\[0\.9rem\],
+  .text-\[0\.92rem\],
+  .text-\[0\.93rem\],
+  .text-\[0\.94rem\],
+  .text-\[0\.95rem\],
+  .text-\[0\.97rem\],
+  .text-\[0\.98rem\],
+  .text-\[1rem\] {
+    font-size: var(--fs-body);
+    line-height: 1.65;
+  }
+
+  /* ---- Large copy / lead paragraphs ---- */
+  .text-\[1\.05rem\],
+  .text-\[1\.1rem\] {
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+  }
+
+  /* ---- Card and small headings (non-heading elements) ---- */
+  .text-\[1\.2rem\],
+  .text-\[1\.25rem\],
+  .text-\[1\.3rem\],
+  .text-\[1\.32rem\],
+  .text-\[1\.35rem\],
+  .text-\[1\.4rem\],
+  .text-\[1\.5rem\],
+  .text-\[1\.55rem\] {
+    font-size: var(--fs-h3);
+    line-height: 1.3;
+  }
+
+  .text-\[1\.6rem\],
+  .text-\[1\.7rem\] {
+    font-size: var(--fs-h2);
+    line-height: 1.2;
+  }
+
+  /* ---- Letter-spacing: wide tracking at these sizes hurt legibility ---- */
+  .tracking-\[0\.42em\],
+  .tracking-\[0\.4em\],
+  .tracking-\[0\.3em\],
+  .tracking-\[0\.28em\],
+  .tracking-\[0\.26em\],
+  .tracking-\[0\.24em\] {
+    letter-spacing: 0.14em;
+  }
+
+  .tracking-\[0\.22em\],
+  .tracking-\[0\.2em\],
+  .tracking-\[0\.18em\],
+  .tracking-\[0\.16em\] {
+    letter-spacing: 0.1em;
+  }
+
+  .tracking-\[0\.14em\],
+  .tracking-\[0\.12em\],
+  .tracking-\[0\.1em\] {
+    letter-spacing: 0.03em;
+  }
+
+  /* In-body links read as links, not as emphasis. */
+  p > a,
+  li > a,
+  blockquote a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, var(--gold) 55%, transparent);
+  }
+
+  p > a:hover,
+  li > a:hover,
+  blockquote a:hover {
+    text-decoration-color: var(--gold);
+  }
+
+  /* Telugu copy must never inherit a micro-label size: the script's glyphs are
+     visually smaller at the same point size. `[lang] p` outranks the old
+     utility class, so this holds for every block on every branch page. */
+  [lang="te"] p,
+  [lang="te"] li {
+    font-size: var(--fs-body);
+    line-height: 1.9;
+  }
+
+  /* Form controls were 12.8–14.4px; 16px prevents iOS zoom-on-focus. */
+  input,
+  textarea,
+  select {
+    font-size: var(--fs-body);
+    line-height: 1.5;
+  }
+}

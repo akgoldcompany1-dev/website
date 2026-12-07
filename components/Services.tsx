@@ -1,0 +1,136 @@
+"use client";
+
+import { ArrowUpRight, Banknote, Gem, Handshake, Scale } from "lucide-react";
+import { useRef } from "react";
+import { Reveal, SectionHead } from "@/components/ui";
+import { services } from "@/lib/site";
+
+const icons = {
+  scale: Scale,
+  gem: Gem,
+  banknote: Banknote,
+  handshake: Handshake,
+} as const;
+
+function ServiceCard({
+  index,
+  title,
+  copy,
+  icon,
+  href,
+  delay,
+}: {
+  index: string;
+  title: string;
+  copy: string;
+  icon: keyof typeof icons;
+  href: string;
+  delay: number;
+}) {
+  const cardRef = useRef<HTMLAnchorElement>(null);
+  const Icon = icons[icon];
+
+  const track = (event: React.PointerEvent<HTMLAnchorElement>) => {
+    const node = cardRef.current;
+    if (!node) return;
+    const rect = node.getBoundingClientRect();
+    node.style.setProperty("--mx", `${((event.clientX - rect.left) / rect.width) * 100}%`);
+    node.style.setProperty("--my", `${((event.clientY - rect.top) / rect.height) * 100}%`);
+  };
+
+  return (
+    <Reveal delay={delay} className="h-full">
+      <a
+        ref={cardRef}
+        href={href}
+        onPointerMove={track}
+        data-cursor="link"
+        className="group glass glass-edge glass-gold relative flex h-full flex-col overflow-hidden rounded-[1.5rem] p-6 transition-all duration-700 hover:-translate-y-1.5 hover:border-gold/45 sm:p-7"
+      >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+          style={{
+            background:
+              "radial-gradient(60% 55% at var(--mx, 50%) var(--my, 0%), rgba(236,193,121,0.16), transparent 70%)",
+          }}
+        />
+        <span className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gold/10 blur-2xl transition-all duration-700 group-hover:bg-gold/20" />
+
+        <div className="relative flex items-start justify-between">
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/25 bg-[linear-gradient(140deg,rgba(247,232,198,0.16),rgba(216,178,100,0.04))] text-gold-bright transition-transform duration-700 group-hover:-translate-y-0.5">
+            <Icon className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.3} aria-hidden="true" />
+          </span>
+          <span className="font-display text-[0.8rem] tracking-[0.22em] text-gold-bright tabular-nums">
+            {index}
+          </span>
+        </div>
+
+        <h3 className="relative mt-7 font-display text-[1.32rem] leading-tight tracking-[0.01em] text-bone">
+          {title}
+        </h3>
+        <p className="relative mt-3 flex-1 text-[0.86rem] leading-[1.75] text-ash">{copy}</p>
+
+        <div className="relative mt-7 flex items-center justify-between border-t border-line-soft pt-4">
+          <span className="text-[0.55rem] uppercase tracking-[0.26em] text-ash transition-colors duration-500 group-hover:text-gold-bright">
+            Read more
+          </span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-full border border-line text-bone/60 transition-all duration-500 group-hover:border-gold/50 group-hover:text-gold-bright">
+            <ArrowUpRight className="h-3 w-3" strokeWidth={1.6} aria-hidden="true" />
+          </span>
+        </div>
+      </a>
+    </Reveal>
+  );
+}
+
+export function Services() {
+  return (
+    <section
+      id="services"
+      className="section-shell relative overflow-hidden bg-obsidian/40 py-20 sm:py-28"
+    >
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--line-strong),transparent)]" />
+      <div className="pointer-events-none absolute right-0 top-1/3 h-[24rem] w-[24rem] rounded-full bg-[radial-gradient(circle,rgba(216,178,100,0.07),transparent_70%)] blur-2xl" />
+
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <SectionHead
+              index="02"
+              eyebrow="Our Services"
+              title={
+                <>
+                  A considered process,
+                  <br />
+                  from <span className="text-gold-gradient">valuation</span> to
+                  cash.
+                </>
+              }
+            />
+          </div>
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <p className="text-[0.92rem] leading-[1.85] text-ash lg:pb-2">
+              Four services, one standard: clarity. Each enquiry is handled by
+              people who explain every figure before anything is agreed.
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:gap-5">
+          {services.map((service, i) => (
+            <ServiceCard
+              key={service.index}
+              index={service.index}
+              title={service.title}
+              copy={service.copy}
+              icon={service.icon}
+              href={service.href}
+              delay={0.06 * i}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
