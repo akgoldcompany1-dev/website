@@ -15,6 +15,7 @@ export function Contact() {
             <SectionHead
               index="06"
               eyebrow="Contact"
+              te="మీ బంగారం విలువను తెలుసుకుందాం."
               title={
                 <>
                   Let&rsquo;s discover the value

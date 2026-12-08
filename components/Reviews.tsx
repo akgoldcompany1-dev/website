@@ -43,6 +43,7 @@ export function Reviews() {
             <SectionHead
               index="04"
               eyebrow="Customer Reviews"
+              te="మా కస్టమర్లు ఏమి చెబుతున్నారు."
               title={
                 <>
                   What our

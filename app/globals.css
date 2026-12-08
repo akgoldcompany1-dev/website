@@ -447,6 +447,380 @@
   );
 }
 
+/* ---------- Hero customer carousel ----------
+   One frame, three transparent photographs, one clock. The stage variant is the
+   right-hand column on desktop; the inline variant sits under the copy on
+   phones and tablets. */
+
+.hero-carousel {
+  --hc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The stage column's width comes from its utility classes; the in-flow mobile
+   card fills the copy column. */
+[data-variant="inline"] {
+  width: 100%;
+}
+
+.hero-carousel[data-variant="stage"] {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: 1.5rem;
+}
+
+.hc-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.9rem, 2.2vh, 1.7rem);
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* Push the visual to the right of the copy at every desktop width, so the
+   photograph can never sit behind the headline or paragraph. */
+[data-variant="stage"] .hc-inner {
+  max-width: min(21.5rem, 100%);
+  margin-inline: auto clamp(0.75rem, 4vw, 4rem);
+}
+
+/* 46rem is the copy column plus its breathing room, so the photograph can grow
+   with the window and still never reach the headline. */
+@media (min-width: 1280px) {
+  [data-variant="stage"] .hc-inner {
+    max-width: min(39rem, 100vw - 46rem);
+  }
+}
+
+.hc-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  perspective: 1500px;
+  isolation: isolate;
+}
+
+/* The photographs are 3:2, so the frame keeps exactly that ratio: the width
+   cap alone decides how large the picture is, and the picture therefore runs
+   down alongside the Contact Us button without ever crowding the quote. */
+[data-variant="stage"] .hc-frame {
+  aspect-ratio: 3 / 2;
+}
+
+/* Soft gold studio light behind the photograph. */
+.hc-ambient {
+  position: absolute;
+  inset: 4% -6% 8%;
+  border-radius: 999px;
+  background: radial-gradient(
+    58% 55% at 50% 48%,
+    color-mix(in oklab, var(--gold) 26%, transparent),
+    color-mix(in oklab, var(--gold) 9%, transparent) 46%,
+    transparent 72%
+  );
+  filter: blur(26px);
+  opacity: 0.75;
+  animation: hc-glow 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .hc-ambient {
+  opacity: 0.6;
+}
+
+.hc-track {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.hc-slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translate3d(11%, 0, -70px) scale(0.965);
+  transition:
+    transform 1100ms var(--hc-ease),
+    opacity 680ms ease;
+  will-change: transform, opacity;
+  pointer-events: none;
+  filter: drop-shadow(0 24px 30px rgba(96, 72, 34, 0.18));
+}
+
+[data-theme="dark"] .hc-slide {
+  filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.62));
+}
+
+.hc-slide[data-pos="left"] {
+  transform: translate3d(-11%, 0, -70px) scale(0.965);
+}
+
+.hc-slide[data-active] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.hc-float {
+  width: 100%;
+  height: 100%;
+  animation: hc-float 8.5s ease-in-out infinite;
+  transform-origin: 50% 65%;
+  will-change: transform;
+}
+
+.hc-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  /* The studio backdrop is already transparent; this dissolves the counter at
+     the bottom edge so the photograph never reads as a rectangle. */
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 78%,
+    rgba(0, 0, 0, 0.72) 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 78%,
+    rgba(0, 0, 0, 0.72) 88%,
+    transparent 100%
+  );
+  user-select: none;
+}
+
+.hc-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.hc-quote-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 8.25rem;
+  overflow: hidden;
+  padding-inline: 0.25rem;
+}
+
+[data-variant="stage"] .hc-quote-wrap {
+  height: clamp(6.5rem, 14vh, 8rem);
+}
+
+.hc-quote {
+  margin: 0;
+  max-width: 25rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.08rem + 0.9vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.36;
+  letter-spacing: -0.005em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+/* Typing reveal. The full sentence is laid out invisibly so the block never
+   changes size, and the visible copy is typed over it one grapheme at a time
+   with a gold caret. */
+.hc-type {
+  display: grid;
+  width: 100%;
+  align-items: center;
+}
+
+.hc-type > * {
+  grid-area: 1 / 1;
+}
+
+.hc-type-full {
+  visibility: hidden;
+}
+
+.hc-caret {
+  display: inline-block;
+  width: 0;
+  height: 1em;
+  margin-inline-start: 0.06em;
+  border-inline-start: 1.5px solid currentColor;
+  vertical-align: -0.12em;
+  color: var(--gold-bright);
+  animation: hc-caret 1.05s steps(1, end) infinite;
+}
+
+/* Visually hidden, still read out: the typed layer is presentational. */
+.hc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+[data-variant="stage"] .hc-quote {
+  font-size: clamp(1.4rem, 1.02rem + 1.05vw, 2rem);
+}
+
+/* Telugu runs taller than Latin at the same size, so it gets its own
+   optical scale and leading while keeping the shared container height. */
+.hc-quote[lang="te"] {
+  font-family: var(--font-telugu);
+  font-weight: 600;
+  font-size: clamp(1.08rem, 0.92rem + 0.62vw, 1.55rem);
+  line-height: 1.55;
+  letter-spacing: 0;
+  word-spacing: 0.05em;
+  color: var(--gold-bright);
+}
+
+[data-variant="stage"] .hc-quote[lang="te"] {
+  font-size: clamp(1.15rem, 0.82rem + 0.88vw, 1.68rem);
+}
+
+.hc-accent {
+  font-weight: 600;
+  padding-inline-end: 0.02em;
+}
+
+.hc-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.hc-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.hc-dot {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hc-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition:
+    width 520ms var(--hc-ease),
+    background-color 520ms var(--hc-ease);
+}
+
+.hc-dot:hover::before {
+  background: var(--gold-bright);
+}
+
+.hc-dot[aria-current="true"]::before {
+  width: 22px;
+  background: var(--gold-gradient);
+}
+
+.hc-toggle {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--veil-soft);
+  color: var(--gold-bright);
+  cursor: pointer;
+  transition:
+    border-color 400ms var(--hc-ease),
+    background-color 400ms var(--hc-ease),
+    color 400ms var(--hc-ease);
+}
+
+.hc-toggle:hover {
+  border-color: var(--line-strong);
+  background: var(--veil);
+}
+
+.hc-toggle[data-paused] {
+  border-color: var(--line-strong);
+  background: color-mix(in oklab, var(--gold) 16%, transparent);
+}
+
+@keyframes hc-caret {
+  0%,
+  54% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes hc-float {
+  0%,
+  100% {
+    transform: translate3d(0, 5px, 0) rotateY(-4.2deg) rotateX(1.4deg)
+      scale(1);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotateY(-2.2deg) rotateX(0.4deg)
+      scale(1.012);
+  }
+}
+
+@keyframes hc-glow {
+  0%,
+  100% {
+    opacity: 0.58;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-slide,
+  .hc-quote,
+  .hc-float,
+  .hc-ambient {
+    animation: none !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .hc-caret {
+    display: none;
+    animation: none !important;
+  }
+
+  .hc-slide[data-active] {
+    transform: none;
+  }
+}
+
 /* Photography keeps its dark studio grade in both themes, so caption text on
    images stays light. */
 .image-fade {
@@ -548,10 +922,61 @@ body {
 }
 
 /* Telugu glyphs carry more internal detail than Latin, so they need a little
-   more size and line-height to read at the same comfort level. */
-[lang="te"] {
+   more size and line-height to read at the same comfort level. A warm gold
+   shade keeps every Telugu word on-brand, and a touch of word-spacing stops
+   the long compound words (e.g. అమ్మాలనుకుంటున్నారా?) from crowding. */
+[lang="te"]:not(.bilingual-layer) {
   font-size: 1.06em;
   line-height: 1.8;
+  color: var(--gold-bright);
+  word-spacing: 0.04em;
+}
+
+/* ------------------------------------------------------------- bilingual
+   English and Telugu live in one grid cell, so the heading is always as tall
+   as the taller language and the cycle can never move the page. Only opacity
+   animates, which keeps the effect on the compositor. */
+
+.bilingual-head {
+  display: grid;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.bilingual-head > .bilingual-layer {
+  grid-area: 1 / 1;
+  opacity: 1;
+  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bilingual-head > .bilingual-layer[data-active="false"] {
+  opacity: 0;
+}
+
+.bilingual-head > .bilingual-layer[lang="te"] {
+  font-family: var(--font-telugu), var(--font-sans);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  /* Telugu glyphs are tall; give wrapped lines room so a long word like
+     అమ్మాలనుకుంటున్నారా? never collides with the line above it. */
+  line-height: 1.45;
+  word-spacing: 0.06em;
+  color: var(--gold-bright);
+}
+
+/* Paused: a hairline gold rule under the live line. Quiet, but visible. */
+.bilingual-head[data-paused] > .bilingual-layer[data-active="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, var(--gold) 60%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bilingual-head > .bilingual-layer {
+    transition: none;
+  }
 }
 
 @layer typography {

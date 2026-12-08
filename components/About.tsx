@@ -75,6 +75,7 @@ export function About() {
             <SectionHead
               index="01"
               eyebrow="About AK Gold"
+              te="బంగారంపై నిర్మించిన నమ్మకం."
               title={
                 <>
                   Trust built

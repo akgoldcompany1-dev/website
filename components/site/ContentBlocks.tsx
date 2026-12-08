@@ -1,15 +1,19 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { ContentSection } from "@/lib/content/services";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 
 export function ContentBlocks({ sections }: { sections: ContentSection[] }) {
   return (
     <div className="space-y-12 sm:space-y-16">
       {sections.map((section) => (
         <article key={section.h2} className="max-w-3xl">
-          <h2 className="font-display text-[clamp(1.45rem,2.6vw,2.1rem)] leading-[1.15] text-bone">
+          <BilingualHeading
+            as="h2"
+            className="font-display text-[clamp(1.45rem,2.6vw,2.1rem)] leading-[1.15] text-bone"
+          >
             {section.h2}
-          </h2>
+          </BilingualHeading>
 
           {section.paragraphs && (
             <div className="mt-5 space-y-4">
@@ -94,9 +98,12 @@ export function FaqList({
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-4">
             <p className="eyebrow">FAQ</p>
-            <h2 className="mt-4 font-display text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.1] text-bone">
+            <BilingualHeading
+              as="h2"
+              className="mt-4 font-display text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.1] text-bone"
+            >
               {heading}
-            </h2>
+            </BilingualHeading>
             <p className="mt-4 max-w-sm text-[0.88rem] leading-[1.8] text-ash">
               Straight answers, no sales language. If your question is not here,
               call the branch and ask before you travel.
@@ -148,9 +155,12 @@ export function RelatedLinks({
   return (
     <section className="relative py-12 sm:py-16">
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <h2 className="text-[0.6rem] uppercase tracking-[0.28em] text-gold-bright">
+        <BilingualHeading
+          as="h2"
+          className="text-[0.6rem] uppercase tracking-[0.28em] text-gold-bright"
+        >
           {heading}
-        </h2>
+        </BilingualHeading>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {links.map((link) => (
             <li key={link.href}>

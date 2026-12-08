@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Navigation, Phone } from "lucide-react";
 import { branches, site } from "@/lib/site";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 
 export function BranchCards({ compact = false }: { compact?: boolean }) {
   return (
@@ -10,14 +11,17 @@ export function BranchCards({ compact = false }: { compact?: boolean }) {
           <article className="glass glass-gold group flex h-full flex-col overflow-hidden rounded-[1.4rem] p-6 transition-all duration-700 hover:-translate-y-1 hover:border-gold/45">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 className="font-display text-[1.35rem] leading-tight text-bone">
+                <BilingualHeading
+                  as="h3"
+                  className="font-display text-[1.35rem] leading-tight text-bone"
+                >
                   <Link
                     href={`/locations/${branch.slug}`}
                     className="transition-colors hover:text-gold-bright"
                   >
                     {branch.name}
                   </Link>
-                </h3>
+                </BilingualHeading>
                 <p className="mt-1 text-[0.56rem] uppercase tracking-[0.22em] text-gold-bright">
                   {branch.badge}
                 </p>

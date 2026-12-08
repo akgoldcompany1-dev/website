@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { BranchCards } from "@/components/site/BranchCards";
 import { CtaBand, PageHero, PageShell, Section } from "@/components/site/PageShell";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { JsonLd } from "@/components/site/JsonLd";
 import { RelatedLinks } from "@/components/site/ContentBlocks";
 import { breadcrumbNode, graph, pageMetadata, webPageNode } from "@/lib/seo";
@@ -74,7 +75,9 @@ export default function LocationsPage() {
             { title: "Bank details", copy: "For larger amounts paid by transfer rather than cash." },
           ].map((item) => (
             <div key={item.title} className="glass rounded-2xl p-5">
-              <h3 className="font-display text-[1.05rem] text-bone">{item.title}</h3>
+              <BilingualHeading as="h3" className="font-display text-[1.05rem] text-bone">
+                {item.title}
+              </BilingualHeading>
               <p className="mt-2 text-[0.82rem] leading-[1.75] text-ash">{item.copy}</p>
             </div>
           ))}
@@ -92,6 +95,7 @@ export default function LocationsPage() {
           { href: "/old-gold-buyers-hyderabad", label: "Old gold buyers" },
           { href: "/broken-gold-buyers-hyderabad", label: "Broken gold buyers" },
           { href: "/gold-rate-today-hyderabad", label: "Gold rate today" },
+          { href: "/gold-buyers-in-hyderabad", label: "Compare gold buyers in Hyderabad" },
         ]}
       />
 

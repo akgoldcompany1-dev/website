@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CtaBand, PageHero, PageShell, Section } from "@/components/site/PageShell";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { JsonLd } from "@/components/site/JsonLd";
 import { breadcrumbNode, graph, pageMetadata, webPageNode } from "@/lib/seo";
 import { blogPosts } from "@/lib/content/blog";
@@ -40,11 +41,14 @@ export default function BlogIndexPage() {
                 <p className="text-[0.55rem] uppercase tracking-[0.22em] text-gold-bright">
                   {post.readingTime}
                 </p>
-                <h2 className="mt-3 font-display text-[1.2rem] leading-[1.3] text-bone">
+                <BilingualHeading
+                  as="h2"
+                  className="mt-3 font-display text-[1.2rem] leading-[1.3] text-bone"
+                >
                   <Link href={`/blog/${post.slug}`} className="transition-colors hover:text-gold-bright">
                     {post.title}
                   </Link>
-                </h2>
+                </BilingualHeading>
                 <p className="mt-3 flex-1 text-[0.84rem] leading-[1.75] text-ash">
                   {post.excerpt}
                 </p>

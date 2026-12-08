@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 
@@ -86,6 +87,7 @@ export function SectionHead({
   index,
   eyebrow,
   title,
+  te,
   copy,
   align = "left",
   className = "",
@@ -93,6 +95,8 @@ export function SectionHead({
   index: string;
   eyebrow: string;
   title: ReactNode;
+  /** Telugu title, when the English title is markup the dictionary cannot match. */
+  te?: string;
   copy?: ReactNode;
   align?: "left" | "center";
   className?: string;
@@ -115,9 +119,9 @@ export function SectionHead({
         </div>
       </Reveal>
       <Reveal delay={0.06}>
-        <h2 className="mt-6 font-display text-bone">
+        <BilingualHeading as="h2" className="mt-6 font-display text-bone" te={te}>
           {title}
-        </h2>
+        </BilingualHeading>
       </Reveal>
       {copy && (
         <Reveal delay={0.12}>

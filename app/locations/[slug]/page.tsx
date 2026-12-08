@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, MapPin, Navigation, Phone } from "lucide-react";
 import { FaqList, RelatedLinks } from "@/components/site/ContentBlocks";
 import { CtaBand, PageHero, PageShell, Section } from "@/components/site/PageShell";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { JsonLd } from "@/components/site/JsonLd";
 import {
   branchNode,
@@ -200,9 +201,12 @@ export default async function BranchPage({ params }: Params) {
             <div className="grid gap-4 sm:grid-cols-2">
               {content.localNotes.map((note) => (
                 <div key={note.title} className="glass rounded-2xl p-5">
-                  <h3 className="font-display text-[1.05rem] leading-tight text-bone">
+                  <BilingualHeading
+                    as="h3"
+                    className="font-display text-[1.05rem] leading-tight text-bone"
+                  >
                     {note.title}
-                  </h3>
+                  </BilingualHeading>
                   <p className="mt-2 text-[0.82rem] leading-[1.75] text-ash">{note.copy}</p>
                 </div>
               ))}

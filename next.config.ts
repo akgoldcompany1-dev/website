@@ -30,7 +30,6 @@ const nextConfig: NextConfig = {
       // Common WordPress entry points.
       { source: "/home", destination: "/", permanent: true },
       { source: "/index.php", destination: "/", permanent: true },
-      { source: "/gold-buyers-in-hyderabad", destination: "/", permanent: true },
       { source: "/sell-gold", destination: "/sell-gold-hyderabad", permanent: true },
       { source: "/old-gold", destination: "/old-gold-buyers-hyderabad", permanent: true },
       { source: "/gold-rate", destination: "/gold-rate-today-hyderabad", permanent: true },

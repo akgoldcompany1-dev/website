@@ -3,6 +3,7 @@
 import { ArrowUpRight, Banknote, Gem, Handshake, Scale } from "lucide-react";
 import { useRef } from "react";
 import { Reveal, SectionHead } from "@/components/ui";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { services } from "@/lib/site";
 
 const icons = {
@@ -66,9 +67,12 @@ function ServiceCard({
           </span>
         </div>
 
-        <h3 className="relative mt-7 font-display text-[1.32rem] leading-tight tracking-[0.01em] text-bone">
+        <BilingualHeading
+          as="h3"
+          className="relative mt-7 font-display text-[1.32rem] leading-tight tracking-[0.01em] text-bone"
+        >
           {title}
-        </h3>
+        </BilingualHeading>
         <p className="relative mt-3 flex-1 text-[0.86rem] leading-[1.75] text-ash">{copy}</p>
 
         <div className="relative mt-7 flex items-center justify-between border-t border-line-soft pt-4">
@@ -99,6 +103,7 @@ export function Services() {
             <SectionHead
               index="02"
               eyebrow="Our Services"
+              te="విలువ నిర్ణయం నుంచి నగదు వరకు — ఆలోచనాత్మక ప్రక్రియ."
               title={
                 <>
                   A considered process,

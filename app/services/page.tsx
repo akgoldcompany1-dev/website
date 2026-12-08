@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CtaBand, PageHero, PageShell, Section } from "@/components/site/PageShell";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { JsonLd } from "@/components/site/JsonLd";
 import { BranchCards } from "@/components/site/BranchCards";
 import {
@@ -51,9 +52,12 @@ export default function ServicesPage() {
                 <span className="text-[0.55rem] uppercase tracking-[0.24em] text-gold-bright">
                   {service.serviceType}
                 </span>
-                <h2 className="mt-3 font-display text-[1.3rem] leading-tight text-bone transition-colors group-hover:text-gold-bright">
+                <BilingualHeading
+                  as="h2"
+                  className="mt-3 font-display text-[1.3rem] leading-tight text-bone transition-colors group-hover:text-gold-bright"
+                >
                   {service.h1}
-                </h2>
+                </BilingualHeading>
                 <p className="mt-3 flex-1 text-[0.85rem] leading-[1.75] text-ash">
                   {service.metaDescription}
                 </p>
@@ -91,7 +95,9 @@ export default function ServicesPage() {
               <span className="font-display text-[0.8rem] tracking-[0.2em] text-gold-bright tabular-nums">
                 0{index + 1}
               </span>
-              <h3 className="mt-3 font-display text-[1.1rem] text-bone">{step.title}</h3>
+              <BilingualHeading as="h3" className="mt-3 font-display text-[1.1rem] text-bone">
+                {step.title}
+              </BilingualHeading>
               <p className="mt-2 text-[0.82rem] leading-[1.75] text-ash">{step.copy}</p>
             </div>
           ))}

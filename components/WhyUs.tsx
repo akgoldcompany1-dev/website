@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Reveal } from "@/components/ui";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { advantages } from "@/lib/site";
 
 export function WhyUs() {
@@ -32,11 +33,15 @@ export function WhyUs() {
               </Reveal>
 
               <Reveal delay={0.06}>
-                <h2 className="mt-6 font-display uppercase text-[clamp(2rem,4.4vw,3.6rem)] leading-[1.04] tracking-[-0.015em] text-bone">
+                <BilingualHeading
+                  as="h2"
+                  className="mt-6 font-display uppercase text-[clamp(2rem,4.4vw,3.6rem)] leading-[1.04] tracking-[-0.015em] text-bone"
+                  te="మీ నమ్మకమే మా అత్యంత విలువైన ఆస్తి."
+                >
                   Your trust is our
                   <br className="hidden sm:block" /> most valuable{" "}
                   <span className="text-gold-gradient">asset.</span>
-                </h2>
+                </BilingualHeading>
               </Reveal>
 
               <Reveal delay={0.12}>

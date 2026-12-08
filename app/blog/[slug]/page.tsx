@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { ContentBlocks, FaqList, RelatedLinks } from "@/components/site/ContentBlocks";
 import { CtaBand, PageHero, PageShell, Section } from "@/components/site/PageShell";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { JsonLd } from "@/components/site/JsonLd";
 import {
   articleNode,
@@ -83,9 +84,12 @@ export default async function BlogPostPage({ params }: Params) {
             <ContentBlocks sections={post.sections} />
 
             <div className="mt-12 rounded-[1.3rem] border border-gold/25 bg-veil-soft p-6">
-              <h2 className="text-[0.58rem] uppercase tracking-[0.26em] text-gold-bright">
+              <BilingualHeading
+                as="h2"
+                className="text-[0.58rem] uppercase tracking-[0.26em] text-gold-bright"
+              >
                 In short
-              </h2>
+              </BilingualHeading>
               <ul className="mt-4 space-y-2.5">
                 {post.takeaways.map((takeaway) => (
                   <li key={takeaway} className="flex gap-3 text-[0.88rem] leading-[1.8] text-bone/80">

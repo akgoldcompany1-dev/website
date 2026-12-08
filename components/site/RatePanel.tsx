@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Phone } from "lucide-react";
 import { PURITY, hasPublishedRate, publishedRates, updatedOn } from "@/lib/gold-rates";
 import { site } from "@/lib/site";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 
 const inr = new Intl.NumberFormat("en-IN", {
   style: "currency",
@@ -22,9 +23,12 @@ export function RatePanel() {
           <p className="text-[0.55rem] uppercase tracking-[0.26em] text-gold-bright">
             Counter rate
           </p>
-          <h2 className="mt-2 font-display text-[1.4rem] leading-none text-bone">
+          <BilingualHeading
+            as="h2"
+            className="mt-2 font-display text-[1.4rem] leading-none text-bone"
+          >
             Gold rate in Hyderabad today
-          </h2>
+          </BilingualHeading>
         </div>
         <span className="rounded-full border border-line px-3 py-1.5 text-[0.53rem] uppercase tracking-[0.2em] text-ash">
           {hasPublishedRate && updatedOn

@@ -2,21 +2,10 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, Phone, Star } from "lucide-react";
-import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
 import { CtaLink } from "@/components/ui";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
+import { HeroCarousel } from "@/components/HeroCarousel";
 import { site, waLink } from "@/lib/site";
-
-/**
- * The 3D sculpture pulls in three.js and runs a continuous render loop, which
- * is far too expensive for the phone traffic this site depends on. It is now
- * loaded only on desktop; below 1024px the hero uses the CSS-only studio
- * (halo, rings, gradient) that already suited the faded mobile treatment.
- */
-const HeroVisual = dynamic(
-  () => import("@/components/HeroVisual").then((mod) => mod.HeroVisual),
-  { ssr: false },
-);
 
 const strip = [
   "Gold Buying",
@@ -29,39 +18,21 @@ const strip = [
 
 export function Hero() {
   const reduced = useReducedMotion();
-  const [showVisual, setShowVisual] = useState(false);
-
-  useEffect(() => {
-    const query = window.matchMedia("(min-width: 1024px)");
-    const sync = () => setShowVisual(query.matches);
-    sync();
-    query.addEventListener("change", sync);
-    return () => query.removeEventListener("change", sync);
-  }, []);
 
   return (
     <section id="home" className="grain relative isolate bg-ink">
       <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(55%_45%_at_74%_40%,rgba(216,178,100,0.09),transparent_70%)]" />
 
-      {showVisual ? (
-        <HeroVisual className="hero-visual absolute right-0 top-0 z-0 h-[50svh] w-full lg:top-0 lg:h-full lg:w-[62%]" />
-      ) : (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-0 z-0 h-[50svh] w-full lg:h-full lg:w-[62%]"
-        >
-          <div className="absolute inset-0 overflow-hidden">
-            <div className="hero-halo absolute left-1/2 top-1/2 aspect-square w-[88%] max-w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full blur-2xl" />
-            <div className="absolute left-1/2 top-1/2 aspect-square w-[68%] max-w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/15" />
-            <div className="absolute left-1/2 top-1/2 aspect-square w-[55%] max-w-[27rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-line-soft" />
-            <div className="hero-contact absolute bottom-[14%] left-1/2 h-14 w-[46%] -translate-x-1/2 rounded-[50%] blur-2xl" />
-          </div>
-          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink via-ink/70 to-transparent lg:hidden" />
-        </div>
-      )}
+      <HeroCarousel
+        variant="stage"
+        className="absolute right-0 top-0 z-0 hidden h-full w-[62%] lg:flex"
+      />
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-3.25rem)] w-full max-w-7xl flex-col justify-center px-5 pb-6 pt-24 sm:px-8 lg:pb-7 lg:pt-24">
-        <div className="max-w-[40rem]">
+      {/* The wrapper spans the hero so the copy stays optically centred, but it
+          must not swallow pointer events over the carousel's controls; only the
+          copy column itself is interactive. */}
+      <div className="pointer-events-none relative z-10 mx-auto flex min-h-[calc(100svh-3.25rem)] w-full max-w-7xl flex-col justify-center px-5 pb-6 pt-24 sm:px-8 lg:pb-7 lg:pt-24">
+        <div className="pointer-events-auto max-w-[40rem]">
           <div className="flex items-center gap-3">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold/70" />
@@ -70,11 +41,15 @@ export function Hero() {
             <span className="eyebrow">Gold Buyers in Hyderabad — Five Branches</span>
           </div>
 
-          <h1 className="type-hero mt-5 font-display text-bone">
+          <BilingualHeading
+            as="h1"
+            className="type-hero mt-5 font-display text-bone break-words"
+            te="హైదరాబాద్‌లో మీరు బంగారం అమ్మాలనుకుంటున్నారా?"
+          >
             <span className="block">Gold Buyers in</span>
             <span className="block">Hyderabad.</span>
             <span className="text-gold-gradient block">Instant Cash.</span>
-          </h1>
+          </BilingualHeading>
 
           <p className="mt-5 max-w-[32rem] text-[0.93rem] leading-[1.75] text-ash sm:text-[0.97rem]">
             Sell old, broken or pledged gold at any of our five Hyderabad
@@ -123,6 +98,10 @@ export function Hero() {
                 {site.phoneDisplay}
               </span>
             </a>
+          </div>
+
+          <div className="mt-8 lg:hidden">
+            <HeroCarousel variant="inline" />
           </div>
 
           <div className="mt-6 hidden items-center gap-3 lg:flex [@media(min-height:820px)]:mt-8">

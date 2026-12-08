@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Navigation, Phone } from "lucide-react";
 import { Reveal, SectionHead } from "@/components/ui";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { branches, site } from "@/lib/site";
 
 export function Locations() {
@@ -13,6 +14,7 @@ export function Locations() {
           <SectionHead
             index="05"
             eyebrow="Our Locations"
+            te="ఐదు శాఖలు, ఒకే ప్రమాణం."
             title={
               <>
                 Five branches,
@@ -49,11 +51,14 @@ export function Locations() {
                   </span>
                 </div>
 
-                <h3 className="mt-6 font-display text-[1.5rem] leading-tight text-bone">
+                <BilingualHeading
+                  as="h3"
+                  className="mt-6 font-display text-[1.5rem] leading-tight text-bone"
+                >
                   <Link href={`/locations/${branch.slug}`} className="transition-colors hover:text-gold-bright">
                     {branch.name}
                   </Link>
-                </h3>
+                </BilingualHeading>
                 <p className="mt-1 text-[0.58rem] uppercase tracking-[0.24em] text-gold-bright">
                   {branch.badge}
                 </p>
@@ -110,9 +115,12 @@ export function Locations() {
           <Reveal delay={0.3} className="h-full">
             <article className="flex h-full flex-col justify-between rounded-[1.5rem] border border-line-soft bg-veil-soft p-6 sm:p-7">
               <div>
-                <h3 className="font-display text-[1.35rem] leading-tight text-bone">
+                <BilingualHeading
+                  as="h3"
+                  className="font-display text-[1.35rem] leading-tight text-bone"
+                >
                   Not sure which branch is closest?
-                </h3>
+                </BilingualHeading>
                 <p className="mt-3 text-[0.86rem] leading-[1.8] text-ash">
                   Tell us your area on WhatsApp and we will point you to the
                   nearest counter, along with today&apos;s per-gram rate.

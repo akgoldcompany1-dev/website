@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Calculator } from "lucide-react";
 import { PURITY, goldValue, publishedRates, type Karat } from "@/lib/gold-rates";
 import { site } from "@/lib/site";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 
 const inr = new Intl.NumberFormat("en-IN", {
   style: "currency",
@@ -42,9 +43,12 @@ export function GoldCalculator() {
           <Calculator className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
         </span>
         <div>
-          <h2 className="font-display text-[1.25rem] leading-none text-bone">
+          <BilingualHeading
+            as="h2"
+            className="font-display text-[1.25rem] leading-none text-bone"
+          >
             Gold value calculator
-          </h2>
+          </BilingualHeading>
           <p className="mt-1.5 text-[0.6rem] uppercase tracking-[0.2em] text-ash">
             Weight × purity × rate
           </p>

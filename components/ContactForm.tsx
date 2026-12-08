@@ -4,6 +4,7 @@ import { Check, Loader2, Send } from "lucide-react";
 import { useState } from "react";
 import { site, waLink } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 
 type Errors = {
   name?: string;
@@ -80,9 +81,9 @@ export function ContactForm() {
         <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-gold/35 bg-gold/10 text-gold-bright">
           <Check className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
         </span>
-        <h3 className="mt-6 font-display text-[1.7rem] leading-tight text-bone">
+        <BilingualHeading as="h3" className="mt-6 font-display text-[1.7rem] leading-tight text-bone">
           Your message is ready to send.
-        </h3>
+        </BilingualHeading>
         <p className="mt-3 max-w-sm text-[0.9rem] leading-[1.8] text-ash">
           We have opened WhatsApp with your details filled in. Press send there
           and our team will reply with the current gold rate and process.
@@ -121,7 +122,9 @@ export function ContactForm() {
       <span className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-gold/10 blur-3xl" />
 
       <div className="relative flex items-center justify-between">
-        <h3 className="font-display text-[1.35rem] text-bone">Send an enquiry</h3>
+        <BilingualHeading as="h3" className="font-display text-[1.35rem] text-bone">
+          Send an enquiry
+        </BilingualHeading>
         <span className="text-[0.52rem] uppercase tracking-[0.26em] text-ash">
           Step 01
         </span>

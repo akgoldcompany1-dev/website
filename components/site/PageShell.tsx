@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { MobileActionBar } from "@/components/site/MobileActionBar";
 import { TrackedActions } from "@/components/site/TrackedActions";
 import { WhatsAppIcon } from "@/components/icons";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { branches, site, waLink } from "@/lib/site";
 
 export function PageShell({ children }: { children: ReactNode }) {
@@ -93,9 +94,9 @@ export function PageHero({
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-8">
             <p className="eyebrow">{eyebrow}</p>
-            <h1 className="mt-5 font-display text-bone">
+            <BilingualHeading as="h1" className="mt-5 font-display text-bone">
               {h1}
-            </h1>
+            </BilingualHeading>
           </div>
         </div>
 
@@ -182,9 +183,9 @@ export function Section({
           <div className="max-w-3xl">
             {eyebrow && <p className="eyebrow">{eyebrow}</p>}
             {title && (
-              <h2 className="mt-4 font-display text-bone">
+              <BilingualHeading as="h2" className="mt-4 font-display text-bone">
                 {title}
-              </h2>
+              </BilingualHeading>
             )}
           </div>
         )}
@@ -214,9 +215,9 @@ export function CtaBand({
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <p className="eyebrow">Next step</p>
-              <h2 className="mt-4 font-display text-bone">
+              <BilingualHeading as="h2" className="mt-4 font-display text-bone">
                 {title}
-              </h2>
+              </BilingualHeading>
               <p className="mt-4 max-w-xl text-[0.92rem] leading-[1.85] text-ash">
                 {copy}
               </p>

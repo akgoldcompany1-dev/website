@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CtaBand, PageHero, PageShell, Section } from "@/components/site/PageShell";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { JsonLd } from "@/components/site/JsonLd";
 import { breadcrumbNode, faqNode, graph, pageMetadata, webPageNode } from "@/lib/seo";
 import { faqs, faqGroups } from "@/lib/content/faqs";
@@ -64,18 +65,25 @@ export default function FaqPage() {
                   id={group.toLowerCase().replace(/[^a-z]+/g, "-")}
                   className="scroll-mt-28"
                 >
-                  <h2 className="font-display text-[clamp(1.4rem,2.6vw,2rem)] leading-tight text-bone">
+                  <BilingualHeading
+                    as="h2"
+                    className="font-display text-[clamp(1.4rem,2.6vw,2rem)] leading-tight text-bone"
+                  >
                     {group}
-                  </h2>
+                  </BilingualHeading>
                   <div className="mt-5 divide-y divide-line-soft border-y border-line-soft">
                     {faqs
                       .filter((faq) => faq.group === group)
                       .map((faq) => (
                         <details key={faq.q} className="group py-4">
                           <summary className="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                            <h3 className="text-[0.95rem] font-normal leading-snug text-bone transition-colors group-hover:text-gold-bright">
+                            <BilingualHeading
+                              as="h3"
+                              className="text-[0.95rem] font-normal leading-snug text-bone transition-colors group-hover:text-gold-bright"
+                              pauseOnTap={false}
+                            >
                               {faq.q}
-                            </h3>
+                            </BilingualHeading>
                             <span
                               aria-hidden="true"
                               className="mt-0.5 shrink-0 text-gold-bright transition-transform duration-300 group-open:rotate-45"

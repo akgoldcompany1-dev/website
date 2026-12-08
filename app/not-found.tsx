@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { site } from "@/lib/site";
 
 export default function NotFound() {
@@ -10,9 +11,12 @@ export default function NotFound() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_70%_20%,rgba(216,178,100,0.1),transparent_70%)]" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <p className="eyebrow">404 · Page not found</p>
-          <h1 className="mt-5 max-w-3xl font-display text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.05] text-bone">
+          <BilingualHeading
+            as="h1"
+            className="mt-5 max-w-3xl font-display text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.05] text-bone"
+          >
             That page has moved or never existed.
-          </h1>
+          </BilingualHeading>
           <p className="mt-5 max-w-xl text-[0.95rem] leading-[1.85] text-ash">
             The gold pages below cover everything a seller in Hyderabad needs.
             If you followed a link from somewhere else and expected something

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BranchCards } from "@/components/site/BranchCards";
 import { CtaBand, PageHero, PageShell, Section } from "@/components/site/PageShell";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { JsonLd } from "@/components/site/JsonLd";
 import { breadcrumbNode, graph, pageMetadata, webPageNode } from "@/lib/seo";
 import { branches, site } from "@/lib/site";
@@ -49,7 +50,9 @@ export default function AboutPage() {
             },
           ].map((item) => (
             <div key={item.title} className="glass rounded-[1.3rem] p-6">
-              <h2 className="font-display text-[1.2rem] leading-tight text-bone">{item.title}</h2>
+              <BilingualHeading as="h2" className="font-display text-[1.2rem] leading-tight text-bone">
+                {item.title}
+              </BilingualHeading>
               <p className="mt-3 text-[0.86rem] leading-[1.8] text-ash">{item.copy}</p>
             </div>
           ))}
@@ -94,7 +97,9 @@ export default function AboutPage() {
       <Section tone="soft" eyebrow="Contact" title="Talk to us before you travel">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div className="glass rounded-2xl p-5">
-            <h3 className="text-[0.55rem] uppercase tracking-[0.24em] text-gold-bright">Phone</h3>
+            <BilingualHeading as="h3" className="text-[0.55rem] uppercase tracking-[0.24em] text-gold-bright">
+              Phone
+            </BilingualHeading>
             <a
               href={site.phoneHref}
               data-track="call"
@@ -105,7 +110,9 @@ export default function AboutPage() {
             <p className="mt-2 text-[0.75rem] text-ash">{site.hoursDisplay}</p>
           </div>
           <div className="glass rounded-2xl p-5">
-            <h3 className="text-[0.55rem] uppercase tracking-[0.24em] text-gold-bright">Email</h3>
+            <BilingualHeading as="h3" className="text-[0.55rem] uppercase tracking-[0.24em] text-gold-bright">
+              Email
+            </BilingualHeading>
             <a
               href={`mailto:${site.email}`}
               className="mt-2 block break-all text-[0.9rem] text-bone transition-colors hover:text-gold-bright"
@@ -115,7 +122,9 @@ export default function AboutPage() {
             <p className="mt-2 text-[0.75rem] text-ash">For documents and enquiries</p>
           </div>
           <div className="glass rounded-2xl p-5">
-            <h3 className="text-[0.55rem] uppercase tracking-[0.24em] text-gold-bright">Branches</h3>
+            <BilingualHeading as="h3" className="text-[0.55rem] uppercase tracking-[0.24em] text-gold-bright">
+              Branches
+            </BilingualHeading>
             <p className="mt-2 text-[0.9rem] text-bone">
               {branches.map((branch) => branch.name).join(" · ")}
             </p>

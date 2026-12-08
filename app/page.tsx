@@ -12,6 +12,7 @@ import { Reviews } from "@/components/Reviews";
 import { Services } from "@/components/Services";
 import { WhyUs } from "@/components/WhyUs";
 import { FaqList } from "@/components/site/ContentBlocks";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { JsonLd } from "@/components/site/JsonLd";
 import { MobileActionBar } from "@/components/site/MobileActionBar";
 import { TrackedActions } from "@/components/site/TrackedActions";
@@ -62,9 +63,12 @@ export default function HomePage() {
 
         <section className="relative overflow-hidden py-14 sm:py-16">
           <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-            <h2 className="text-[0.58rem] uppercase tracking-[0.26em] text-gold-bright">
+            <BilingualHeading
+              as="h2"
+              className="text-[0.58rem] uppercase tracking-[0.26em] text-gold-bright"
+            >
               Sell gold by service
-            </h2>
+            </BilingualHeading>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {servicePages.map((service) => (
                 <li key={service.href}>

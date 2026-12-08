@@ -8,6 +8,7 @@ export const staticRoutes: { path: string; priority: number; changeFrequency: "d
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/services", priority: 0.9, changeFrequency: "monthly" },
   { path: "/sell-gold-hyderabad", priority: 0.95, changeFrequency: "monthly" },
+  { path: "/gold-buyers-in-hyderabad", priority: 0.9, changeFrequency: "monthly" },
   { path: "/old-gold-buyers-hyderabad", priority: 0.95, changeFrequency: "monthly" },
   { path: "/broken-gold-buyers-hyderabad", priority: 0.9, changeFrequency: "monthly" },
   { path: "/gold-jewellery-buyers-hyderabad", priority: 0.9, changeFrequency: "monthly" },

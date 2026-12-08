@@ -3,6 +3,7 @@ import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons";
 import { Logo } from "@/components/Logo";
 import { branches, navLinks, servicePages, site, waLink } from "@/lib/site";
+import { BilingualHeading } from "@/components/site/BilingualHeading";
 
 export function Footer() {
   return (
@@ -52,9 +53,12 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="text-[0.55rem] uppercase tracking-[0.28em] text-gold-bright">
+            <BilingualHeading
+              as="h2"
+              className="text-[0.55rem] uppercase tracking-[0.28em] text-gold-bright"
+            >
               Explore
-            </h2>
+            </BilingualHeading>
             <ul className="mt-5 space-y-2.5">
               {navLinks.map((link) => (
                 <li key={link.href}>
@@ -80,9 +84,12 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-4">
-            <h2 className="text-[0.55rem] uppercase tracking-[0.28em] text-gold-bright">
+            <BilingualHeading
+              as="h2"
+              className="text-[0.55rem] uppercase tracking-[0.28em] text-gold-bright"
+            >
               What we buy
-            </h2>
+            </BilingualHeading>
             <ul className="mt-5 space-y-2.5">
               {servicePages.map((service) => (
                 <li key={service.href}>
@@ -99,9 +106,12 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="text-[0.55rem] uppercase tracking-[0.28em] text-gold-bright">
+            <BilingualHeading
+              as="h2"
+              className="text-[0.55rem] uppercase tracking-[0.28em] text-gold-bright"
+            >
               Branches
-            </h2>
+            </BilingualHeading>
             <ul className="mt-5 space-y-3">
               {branches.map((branch) => (
                 <li key={branch.slug}>
