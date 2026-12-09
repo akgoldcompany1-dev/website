@@ -118,8 +118,27 @@ export default function RootLayout({
           // Applies the saved or system theme before the page paints.
           dangerouslySetInnerHTML={{ __html: themeScript }}
         />
+        {/* Google Tag Manager */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-M2SHF9X5"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`,
+          }}
+        />
       </head>
       <body className="bg-ink text-bone antialiased">
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-M2SHF9X5"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <ThemeProvider>{children}</ThemeProvider>
         {/* Renders nothing until NEXT_PUBLIC_GA4_ID is set. */}
         <Analytics />
