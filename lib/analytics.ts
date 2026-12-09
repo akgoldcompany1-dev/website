@@ -33,4 +33,10 @@ export function trackEvent(
   w.dataLayer = w.dataLayer ?? [];
   w.dataLayer.push({ event: name, ...base });
   w.gtag?.("event", name, base);
+
+  // Google Ads conversion tracking (AW-11465348208 / Website traffic).
+  // Fires only on meaningful conversion actions, not on every page view.
+  w.gtag?.("event", "conversion", {
+    send_to: "AW-11465348208/fHneCMjO2cUdEPCojdsq",
+  });
 }
