@@ -282,6 +282,9 @@ export const services = [
     copy: "Old, unused and second-hand gold bought at a rate based on today's market, with the weight and purity shown to you.",
     href: "/sell-gold-hyderabad",
     icon: "scale",
+    image: "/images/services/gold-buying.webp",
+    imageAlt:
+      "Traditional Indian gold necklace, bangles and rings arranged on a beige velvet valuation tray",
   },
   {
     index: "02",
@@ -289,6 +292,9 @@ export const services = [
     copy: "Torn chains, single earrings, bent bangles and damaged jewellery all have the same metal value as intact pieces.",
     href: "/broken-gold-buyers-hyderabad",
     icon: "gem",
+    image: "/images/services/broken-gold.webp",
+    imageAlt:
+      "Close-up of broken gold chains, a damaged bangle and a single gold earring on an ivory surface",
   },
   {
     index: "03",
@@ -296,6 +302,9 @@ export const services = [
     copy: "Cash or bank transfer the same day, with the deduction explained line by line before you agree.",
     href: "/sell-gold-hyderabad",
     icon: "banknote",
+    image: "/images/services/instant-payment.webp",
+    imageAlt:
+      "Smartphone showing a successful payment tick mark beside gold jewellery on a premium counter",
   },
   {
     index: "04",
@@ -303,6 +312,9 @@ export const services = [
     copy: "We settle the outstanding loan with your lender, then value and buy the gold at the current rate.",
     href: "/release-pledged-gold-hyderabad",
     icon: "handshake",
+    image: "/images/services/pledged-gold.webp",
+    imageAlt:
+      "Gold jewellery placed beside gold loan documents and a pen on a professional office desk",
   },
 ] as const;
 

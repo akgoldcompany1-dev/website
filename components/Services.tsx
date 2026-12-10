@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight, Banknote, Gem, Handshake, Scale } from "lucide-react";
+import Image from "next/image";
 import { useRef } from "react";
 import { Reveal, SectionHead } from "@/components/ui";
 import { BilingualHeading } from "@/components/site/BilingualHeading";
@@ -19,6 +20,8 @@ function ServiceCard({
   copy,
   icon,
   href,
+  image,
+  imageAlt,
   delay,
 }: {
   index: string;
@@ -26,6 +29,8 @@ function ServiceCard({
   copy: string;
   icon: keyof typeof icons;
   href: string;
+  image: string;
+  imageAlt: string;
   delay: number;
 }) {
   const cardRef = useRef<HTMLAnchorElement>(null);
@@ -46,42 +51,56 @@ function ServiceCard({
         href={href}
         onPointerMove={track}
         data-cursor="link"
-        className="group glass glass-edge glass-gold relative flex h-full flex-col overflow-hidden rounded-[1.5rem] p-6 transition-all duration-700 hover:-translate-y-1.5 hover:border-gold/45 sm:p-7"
+        className="group glass glass-edge glass-gold relative flex h-full flex-col overflow-hidden rounded-[1.5rem] transition-[transform,box-shadow,border-color] duration-700 hover:-translate-y-1.5 hover:border-gold/45 hover:shadow-[0_30px_60px_-34px_rgba(96,72,34,0.6)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
-          style={{
-            background:
-              "radial-gradient(60% 55% at var(--mx, 50%) var(--my, 0%), rgba(236,193,121,0.16), transparent 70%)",
-          }}
-        />
-        <span className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gold/10 blur-2xl transition-all duration-700 group-hover:bg-gold/20" />
-
-        <div className="relative flex items-start justify-between">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/25 bg-[linear-gradient(140deg,rgba(247,232,198,0.16),rgba(216,178,100,0.04))] text-gold-bright transition-transform duration-700 group-hover:-translate-y-0.5">
-            <Icon className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.3} aria-hidden="true" />
-          </span>
-          <span className="font-display text-[0.8rem] tracking-[0.22em] text-gold-bright tabular-nums">
-            {index}
-          </span>
+        <div className="relative aspect-[3/2] w-full overflow-hidden border-b border-line-soft">
+          <Image
+            src={image}
+            alt={imageAlt}
+            width={900}
+            height={600}
+            sizes="(min-width: 1280px) 300px, (min-width: 640px) 46vw, 92vw"
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
         </div>
 
-        <BilingualHeading
-          as="h3"
-          className="relative mt-7 font-display text-[1.32rem] leading-tight tracking-[0.01em] text-bone"
-        >
-          {title}
-        </BilingualHeading>
-        <p className="relative mt-3 flex-1 text-[0.86rem] leading-[1.75] text-ash">{copy}</p>
+        <div className="relative flex flex-1 flex-col p-6 sm:p-7">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+            style={{
+              background:
+                "radial-gradient(60% 55% at var(--mx, 50%) var(--my, 0%), rgba(236,193,121,0.16), transparent 70%)",
+            }}
+          />
+          <span className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gold/10 blur-2xl transition-all duration-700 group-hover:bg-gold/20" />
 
-        <div className="relative mt-7 flex items-center justify-between border-t border-line-soft pt-4">
-          <span className="text-[0.55rem] uppercase tracking-[0.26em] text-ash transition-colors duration-500 group-hover:text-gold-bright">
-            Read more
-          </span>
-          <span className="flex h-7 w-7 items-center justify-center rounded-full border border-line text-bone/60 transition-all duration-500 group-hover:border-gold/50 group-hover:text-gold-bright">
-            <ArrowUpRight className="h-3 w-3" strokeWidth={1.6} aria-hidden="true" />
-          </span>
+          <div className="relative flex items-start justify-between">
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/25 bg-[linear-gradient(140deg,rgba(247,232,198,0.16),rgba(216,178,100,0.04))] text-gold-bright transition-transform duration-700 group-hover:-translate-y-0.5">
+              <Icon className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.3} aria-hidden="true" />
+            </span>
+            <span className="font-display text-[0.8rem] tracking-[0.22em] text-gold-bright tabular-nums">
+              {index}
+            </span>
+          </div>
+
+          <BilingualHeading
+            as="h3"
+            className="relative mt-7 font-display text-[1.32rem] leading-tight tracking-[0.01em] text-bone"
+          >
+            {title}
+          </BilingualHeading>
+          <p className="relative mt-3 flex-1 text-[0.86rem] leading-[1.75] text-ash">{copy}</p>
+
+          <div className="relative mt-7 flex items-center justify-between border-t border-line-soft pt-4">
+            <span className="text-[0.55rem] uppercase tracking-[0.26em] text-ash transition-colors duration-500 group-hover:text-gold-bright">
+              Read more
+            </span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-line text-bone/60 transition-all duration-500 group-hover:border-gold/50 group-hover:text-gold-bright">
+              <ArrowUpRight className="h-3 w-3" strokeWidth={1.6} aria-hidden="true" />
+            </span>
+          </div>
         </div>
       </a>
     </Reveal>
@@ -131,6 +150,8 @@ export function Services() {
               copy={service.copy}
               icon={service.icon}
               href={service.href}
+              image={service.image}
+              imageAlt={service.imageAlt}
               delay={0.06 * i}
             />
           ))}
