@@ -123,25 +123,19 @@ export default function RootLayout({
         {/* Google Tag Manager */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-M2SHF9X5');`,
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KR9TGQ79');`,
           }}
         />
-        {/* Google tag (gtag.js) — Google Ads AW-11465348208 */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=AW-11465348208"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-11465348208');`,
-          }}
-        />
+        {/* Google Ads tag is managed inside GTM (container GTM-KR9TGQ79) to
+            avoid duplicate tracking. Configure the Google Ads conversion action
+            in the GTM console using the dataLayer events: phone_click,
+            whatsapp_click, generate_lead. */}
       </head>
       <body className="bg-ink text-bone antialiased">
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-M2SHF9X5"
+            src="https://www.googletagmanager.com/ns.html?id=GTM-KR9TGQ79"
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}

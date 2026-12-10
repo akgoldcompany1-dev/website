@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Phone, X } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons";
 import { site, waLink } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
 
 type FormState = {
   name: string;
@@ -62,6 +63,8 @@ export function EnquiryPopup() {
       `Location: ${values.location.trim()}`,
       `Pincode: ${values.pincode.trim()}`,
     ].join("\n");
+
+    trackEvent("form", { method: "whatsapp_enquiry", location: values.location.trim() });
 
     const href = waLink(message);
     window.open(href, "_blank", "noopener,noreferrer");
