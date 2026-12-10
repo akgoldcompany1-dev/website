@@ -5,7 +5,7 @@
  * property through NEXT_PUBLIC_GA4_ID. Every conversion pushes a plain object to
  * `dataLayer` (so GTM can pick it up) and calls `gtag()` when GA4 is present.
  *
- * Google Ads conversion tracking is configured in GTM (container GTM-KR9TGQ79)
+ * Google Ads conversion tracking is configured in GTM (container GTM-TFSJHMH8)
  * using the dataLayer event names below. Do not hardcode conversion IDs/labels
  * here; GTM owns the Google Ads conversion tag.
  */

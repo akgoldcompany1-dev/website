@@ -123,10 +123,10 @@ export default function RootLayout({
         {/* Google Tag Manager */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KR9TGQ79');`,
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TFSJHMH8');`,
           }}
         />
-        {/* Google Ads tag is managed inside GTM (container GTM-KR9TGQ79) to
+        {/* Google Ads tag is managed inside GTM (container GTM-TFSJHMH8) to
             avoid duplicate tracking. Configure the Google Ads conversion action
             in the GTM console using the dataLayer events: phone_click,
             whatsapp_click, generate_lead. */}
@@ -135,7 +135,7 @@ export default function RootLayout({
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-KR9TGQ79"
+            src="https://www.googletagmanager.com/ns.html?id=GTM-TFSJHMH8"
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
