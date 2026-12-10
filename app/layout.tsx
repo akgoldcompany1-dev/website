@@ -4,6 +4,8 @@ import { ThemeProvider } from "@/lib/theme";
 import { THEME_STORAGE_KEY } from "@/lib/theme-storage";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Analytics } from "@/components/site/Analytics";
+import { EnquiryPopup } from "@/components/site/EnquiryPopup";
+import { FloatingButtons } from "@/components/site/FloatingButtons";
 import { graph, organizationNode, websiteNode } from "@/lib/seo";
 import { SITE_URL, site } from "@/lib/site";
 import "./globals.css";
@@ -146,6 +148,8 @@ export default function RootLayout({
           />
         </noscript>
         <ThemeProvider>{children}</ThemeProvider>
+        <EnquiryPopup />
+        <FloatingButtons />
         {/* Renders nothing until NEXT_PUBLIC_GA4_ID is set. */}
         <Analytics />
         {/* Business + site entities only; each page supplies its own WebPage
