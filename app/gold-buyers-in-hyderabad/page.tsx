@@ -15,7 +15,7 @@ const PATH = "/gold-buyers-in-hyderabad";
 export const metadata: Metadata = pageMetadata({
   title: "Gold Buyers in Hyderabad – Compare Your Options | AK Gold Company",
   description:
-    "How to compare gold buyers in Hyderabad: what purity and weight do to the price, the questions to ask, and a verified list of gold-buying businesses with the branches they publish.",
+    "How to compare gold buyers in Hyderabad: what purity and weight do to the price, the questions to ask, and the branches each business publishes.",
   path: PATH,
   keywords: [
     "gold buyers in Hyderabad",

@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { SITE_URL, branches, site, type Branch } from "@/lib/site";
 
-export const OG_IMAGE = "/images/gold-bars.jpg";
+/**
+ * 1200×630 crop of the gold bar photo. Google, WhatsApp and X all expect a
+ * wide image for link previews; a 4:3 file gets cropped by their cards.
+ */
+export const OG_IMAGE = "/images/og-ak-gold.jpg";
+const OG_IMAGE_WIDTH = 1200;
+const OG_IMAGE_HEIGHT = 630;
 
 type PageMetaInput = {
   title: string;
@@ -50,7 +56,14 @@ export function pageMetadata({
       description,
       siteName: site.name,
       locale: "en_IN",
-      images: [{ url: `${SITE_URL}${image}`, alt: title }],
+      images: [
+        {
+          url: `${SITE_URL}${image}`,
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
+          alt: title,
+        },
+      ],
       ...(publishedTime ? { publishedTime } : {}),
       ...(modifiedTime ? { modifiedTime } : {}),
     },
@@ -119,7 +132,12 @@ export function websiteNode(): JsonLd {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     url: `${SITE_URL}/`,
+    // name is what Google uses for the site name in search results;
+    // alternateName covers the shorter forms customers type.
     name: site.name,
+    alternateName: ["AK Gold", "AK Gold Buyers", "AK Gold Company Hyderabad"],
+    description:
+      "AK Gold Company buys old, broken and pledged gold at five branches in Hyderabad, with free purity testing and same-day payment.",
     publisher: { "@id": `${SITE_URL}/#organization` },
     inLanguage: "en-IN",
   };
@@ -207,6 +225,12 @@ export function branchNode(branch: Branch): JsonLd {
     telephone: branch.phoneHref.replace("tel:", ""),
     parentOrganization: { "@id": `${SITE_URL}/#organization` },
     address: postalAddress(branch),
+    // Google Maps link for this exact address — no coordinates are stored, so
+    // nothing here is guessed.
+    hasMap: branch.search,
+    priceRange: "₹₹",
+    currenciesAccepted: "INR",
+    paymentAccepted: "Cash, UPI, Bank transfer",
     areaServed: branch.areas.map((area) => ({ "@type": "Place", name: area })),
     makesOffer: [
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Old gold buying" } },

@@ -40,7 +40,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       `gold buyers in ${slug.replace(/-/g, " ")}`,
       `gold buyers ${slug.replace(/-/g, " ")}`,
     ],
-    image: "/images/gold-chain.jpg",
+    // Uses the default 1200×630 share image: the branch artwork is portrait
+    // and looked cropped in link previews.
   });
 }
 
