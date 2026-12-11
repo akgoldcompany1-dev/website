@@ -15,7 +15,6 @@ import { FaqList } from "@/components/site/ContentBlocks";
 import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { JsonLd } from "@/components/site/JsonLd";
 import { MobileActionBar } from "@/components/site/MobileActionBar";
-import { TrackedActions } from "@/components/site/TrackedActions";
 import { breadcrumbNode, faqNode, graph, pageMetadata, webPageNode } from "@/lib/seo";
 import { homeFaqs } from "@/lib/content/faqs";
 import { servicePages } from "@/lib/site";
@@ -93,7 +92,6 @@ export default function HomePage() {
 
       <Footer />
       <MobileActionBar />
-      <TrackedActions />
 
       <JsonLd
         data={graph([

@@ -1,31 +1,57 @@
 "use client";
 
 import { useEffect } from "react";
-import { trackEvent, type ConversionAction } from "@/lib/analytics";
+import {
+  reportCallConversion,
+  trackEvent,
+  type ConversionAction,
+} from "@/lib/analytics";
 
 const ACTIONS: ConversionAction[] = ["call", "whatsapp", "directions", "form"];
 
 /**
- * Delegated click tracking for conversion buttons.
+ * Delegated click tracking for conversion buttons, mounted once per page from
+ * the root layout.
  *
- * Any element with `data-track="call" | "whatsapp" | "directions" | "form"`
- * records a conversion through `trackEvent`. Nothing is sent when no analytics
- * property is connected.
+ * It catches every element with `data-track` and every `tel:` link, so all call
+ * buttons are covered, including the two branch contact buttons, the nav, the
+ * footer and the floating and mobile action bars.
+ *
+ * The Google Ads "Contact" conversion fires for calls only — never on page
+ * load and never on WhatsApp. Note that nothing calls preventDefault(): the
+ * browser opens the dialer immediately, and the hit is sent in the background.
+ * If gtag is missing or throws, the call still goes through.
  */
 export function TrackedActions() {
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
-      const element = target?.closest?.("[data-track]");
+      const element = target?.closest?.("[data-track],a[href^='tel:']");
       if (!element) return;
 
-      const action = element.getAttribute("data-track") as ConversionAction | null;
-      if (!action || !ACTIONS.includes(action)) return;
+      const attr = element.getAttribute("data-track");
+      const isPhoneLink =
+        element instanceof HTMLAnchorElement &&
+        element.href.toLowerCase().startsWith("tel:");
 
-      trackEvent(action, {
-        link_url:
-          element instanceof HTMLAnchorElement ? element.href : undefined,
-      });
+      const action: ConversionAction | null =
+        attr && ACTIONS.includes(attr as ConversionAction)
+          ? (attr as ConversionAction)
+          : isPhoneLink
+            ? "call"
+            : null;
+      if (!action) return;
+
+      const linkUrl =
+        element instanceof HTMLAnchorElement ? element.href : undefined;
+
+      if (action === "call") {
+        // Sends AW-18626517686/uLrZCPqM8skdELa16LFF. Guarded against a
+        // double tap producing two conversions.
+        reportCallConversion(linkUrl);
+      }
+
+      trackEvent(action, { link_url: linkUrl });
     };
 
     document.addEventListener("click", onClick, { capture: true });

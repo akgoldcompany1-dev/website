@@ -3,15 +3,20 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { GA4_ID } from "@/lib/analytics";
+import { GA4_ID, GOOGLE_ADS_ID } from "@/lib/analytics";
 
 /**
- * Google Analytics 4 loader.
+ * Google tag loader.
  *
- * Renders nothing at all when NEXT_PUBLIC_GA4_ID is unset, so the site ships
- * without any third-party script until the owner connects a property. The
- * Measurement ID is public by design (it appears in every GA4-enabled page).
+ * One gtag.js request covers both Google products on the site: the Google Ads
+ * tag that carries the "Contact" conversion (always on), and GA4 (on only when
+ * NEXT_PUBLIC_GA4_ID is set). Loading one script and configuring both IDs in it
+ * is what keeps the Google tag from being installed twice.
+ *
+ * Neither ID is a secret: both are printed in the page source.
  */
+const TAG_ID = GA4_ID || GOOGLE_ADS_ID;
+
 export function Analytics() {
   const pathname = usePathname();
   const firstRender = useRef(true);
@@ -31,16 +36,23 @@ export function Analytics() {
     });
   }, [pathname]);
 
-  if (!GA4_ID) return null;
+  const init = [
+    "window.dataLayer=window.dataLayer||[];",
+    "function gtag(){window.dataLayer.push(arguments);}",
+    "window.gtag=window.gtag||gtag;",
+    "gtag('js',new Date());",
+    `gtag('config','${GOOGLE_ADS_ID}');`,
+    GA4_ID ? `gtag('config','${GA4_ID}',{send_page_view:true});` : "",
+  ].join("");
 
   return (
     <>
       <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}
+        src={`https://www.googletagmanager.com/gtag/js?id=${TAG_ID}`}
         strategy="afterInteractive"
       />
-      <Script id="ga4-init" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA4_ID}',{send_page_view:true});`}
+      <Script id="google-tag-init" strategy="afterInteractive">
+        {init}
       </Script>
     </>
   );

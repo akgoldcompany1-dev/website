@@ -4,7 +4,6 @@ import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { MobileActionBar } from "@/components/site/MobileActionBar";
-import { TrackedActions } from "@/components/site/TrackedActions";
 import { WhatsAppIcon } from "@/components/icons";
 import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { branches, site, waLink } from "@/lib/site";
@@ -24,7 +23,6 @@ export function PageShell({ children }: { children: ReactNode }) {
       </main>
       <Footer />
       <MobileActionBar />
-      <TrackedActions />
     </>
   );
 }

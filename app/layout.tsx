@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { Analytics } from "@/components/site/Analytics";
 import { EnquiryPopup } from "@/components/site/EnquiryPopup";
 import { FloatingButtons } from "@/components/site/FloatingButtons";
+import { TrackedActions } from "@/components/site/TrackedActions";
 import { graph, organizationNode, websiteNode } from "@/lib/seo";
 import { SITE_URL, site } from "@/lib/site";
 import "./globals.css";
@@ -126,10 +127,16 @@ export default function RootLayout({
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TFSJHMH8');`,
           }}
         />
-        {/* Google Ads tag is managed inside GTM (container GTM-TFSJHMH8) to
-            avoid duplicate tracking. Configure the Google Ads conversion action
-            in the GTM console using the dataLayer events: phone_click,
-            whatsapp_click, generate_lead. */}
+        {/* Google tag stub. Defines gtag() before any click can happen, so a
+            call conversion is queued instead of lost while gtag.js loads.
+            gtag.js itself is loaded once, from <Analytics />, for the Google
+            Ads tag AW-18626517686. Do not add a second Google tag for the same
+            ID in GTM (container GTM-TFSJHMH8), or calls count twice. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};`,
+          }}
+        />
       </head>
       <body className="bg-ink text-bone antialiased">
         {/* Google Tag Manager (noscript) */}
@@ -144,7 +151,10 @@ export default function RootLayout({
         <ThemeProvider>{children}</ThemeProvider>
         <EnquiryPopup />
         <FloatingButtons />
-        {/* Renders nothing until NEXT_PUBLIC_GA4_ID is set. */}
+        {/* Mounted once, site-wide: records call and WhatsApp clicks on every
+            page. */}
+        <TrackedActions />
+        {/* Loads the Google tag (Google Ads, plus GA4 when configured). */}
         <Analytics />
         {/* Business + site entities only; each page supplies its own WebPage
             node so the homepage does not declare it twice. */}
