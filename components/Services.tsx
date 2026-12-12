@@ -2,10 +2,11 @@
 
 import { ArrowUpRight, Banknote, Gem, Handshake, Scale } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import { Reveal, SectionHead } from "@/components/ui";
 import { BilingualHeading } from "@/components/site/BilingualHeading";
-import { services } from "@/lib/site";
+import { services, silverService } from "@/lib/site";
 
 const icons = {
   scale: Scale,
@@ -135,7 +136,7 @@ export function Services() {
           </div>
           <Reveal delay={0.1} className="lg:col-span-5">
             <p className="text-[0.92rem] leading-[1.85] text-ash lg:pb-2">
-              Four services, one standard: clarity. Each enquiry is handled by
+              Five services, one standard: clarity. Each enquiry is handled by
               people who explain every figure before anything is agreed.
             </p>
           </Reveal>
@@ -156,6 +157,56 @@ export function Services() {
             />
           ))}
         </div>
+
+        {/* Silver gets a wide card of its own: it has a dedicated page with a
+            3D hero, and a fifth square card would unbalance the four-card row. */}
+        <Reveal delay={0.1} className="mt-4">
+          <Link
+            href={silverService.href}
+            data-cursor="link"
+            className="group glass glass-edge glass-gold relative grid overflow-hidden rounded-[1.5rem] transition-[transform,box-shadow,border-color] duration-700 hover:-translate-y-1 hover:border-gold/45 hover:shadow-[0_30px_60px_-34px_rgba(96,72,34,0.6)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden border-b border-line-soft sm:aspect-auto sm:border-b-0 sm:border-r">
+              <Image
+                src={silverService.image}
+                alt={silverService.imageAlt}
+                fill
+                sizes="(min-width: 640px) 40vw, 92vw"
+                loading="lazy"
+                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              />
+              <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,transparent_55%,rgba(0,0,0,0.35))]" />
+            </div>
+
+            <div className="relative flex flex-col justify-center p-6 sm:p-8">
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-[0.55rem] uppercase tracking-[0.24em] text-gold-bright">
+                  Also at every branch
+                </span>
+                <span className="font-display text-[0.8rem] tracking-[0.22em] text-gold-bright tabular-nums">
+                  {silverService.index}
+                </span>
+              </div>
+              <BilingualHeading
+                as="h3"
+                className="mt-4 font-display text-[1.5rem] leading-tight text-bone transition-colors group-hover:text-gold-bright"
+              >
+                {silverService.title}
+              </BilingualHeading>
+              <p className="mt-3 max-w-lg text-[0.9rem] leading-[1.8] text-ash">
+                {silverService.copy}
+              </p>
+              <div className="mt-6 flex items-center justify-between border-t border-line-soft pt-4">
+                <span className="text-[0.6rem] uppercase tracking-[0.2em] text-ash transition-colors group-hover:text-gold-bright">
+                  Silver buyers in Hyderabad
+                </span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border border-line text-bone/60 transition-all duration-500 group-hover:border-gold/50 group-hover:text-gold-bright">
+                  <ArrowUpRight className="h-3 w-3" strokeWidth={1.6} aria-hidden="true" />
+                </span>
+              </div>
+            </div>
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

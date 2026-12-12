@@ -273,6 +273,11 @@ export const servicePages = [
     label: "Gold Rate Today",
     short: "Gold rate",
   },
+  {
+    href: "/silver-buyers-in-hyderabad",
+    label: "Silver Buyers",
+    short: "Silver",
+  },
 ];
 
 export const services = [
@@ -317,6 +322,21 @@ export const services = [
       "Gold jewellery placed beside gold loan documents and a pen on a professional office desk",
   },
 ] as const;
+
+/**
+ * The silver page is its own landing page with a 3D hero, so it is presented as
+ * a single wide card under the four gold services rather than squeezing a fifth
+ * card into that grid.
+ */
+export const silverService = {
+  href: "/silver-buyers-in-hyderabad",
+  index: "05",
+  title: "Silver Buyers",
+  copy: "Silver jewellery, coins, bars, utensils and old silver articles, weighed and checked at the counter with the rate confirmed for the day.",
+  image: "/images/silver/silver-balance.jpg",
+  imageAlt:
+    "Traditional brass weighing balance with silver bars, coins and an anklet on one pan and brass calibration weights on the other",
+} as const;
 
 export const advantages = [
   {

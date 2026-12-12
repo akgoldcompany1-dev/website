@@ -34,7 +34,7 @@ export default function ServicesPage() {
         eyebrow="Services · Hyderabad"
         h1="Gold Buying Services in Hyderabad"
         intro={[
-          "Six things happen at an AK Gold counter, and they cover almost everything a Hyderabad household brings in: old jewellery, broken pieces, coins, full sets, and pledged gold that needs the loan settled before it can be sold.",
+          "Gold and silver both arrive at an AK Gold counter, in almost every form a Hyderabad household keeps them: old jewellery, broken pieces, coins, full sets, silver utensils and pledged gold that needs the loan settled before it can be sold.",
           "Every service follows the same rule — you see the weight, the purity reading and the per-gram rate before you agree to anything. If the number does not suit you, you take the gold home.",
         ]}
         crumbs={crumbs}
@@ -68,6 +68,32 @@ export default function ServicesPage() {
               </Link>
             </li>
           ))}
+
+          <li className="h-full">
+            <Link
+              href="/silver-buyers-in-hyderabad"
+              className="glass glass-gold group flex h-full flex-col rounded-[1.4rem] p-6 transition-all duration-700 hover:-translate-y-1 hover:border-gold/45"
+            >
+              <span className="text-[0.55rem] uppercase tracking-[0.24em] text-gold-bright">
+                Silver buying
+              </span>
+              <BilingualHeading
+                as="h2"
+                className="mt-3 font-display text-[1.3rem] leading-tight text-bone transition-colors group-hover:text-gold-bright"
+              >
+                Silver Buyers in Hyderabad
+              </BilingualHeading>
+              <p className="mt-3 flex-1 text-[0.85rem] leading-[1.75] text-ash">
+                Silver jewellery, coins, bars, utensils and old silver articles,
+                weighed and checked at the counter with the rate confirmed for the
+                day.
+              </p>
+              <span className="mt-5 inline-flex items-center gap-2 border-t border-line-soft pt-4 text-[0.58rem] uppercase tracking-[0.2em] text-ash transition-colors group-hover:text-gold-bright">
+                Read the detail
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </span>
+            </Link>
+          </li>
         </ul>
       </Section>
 

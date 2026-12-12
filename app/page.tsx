@@ -66,7 +66,7 @@ export default function HomePage() {
               as="h2"
               className="text-[0.58rem] uppercase tracking-[0.26em] text-gold-bright"
             >
-              Sell gold by service
+              Services at a glance
             </BilingualHeading>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {servicePages.map((service) => (

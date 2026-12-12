@@ -1,15 +1,25 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { navLinks, site } from "@/lib/site";
+import { navLinks, servicePages, site } from "@/lib/site";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+function ArrowChevron({ active }: { active: boolean }) {
+  return (
+    <ChevronDown
+      aria-hidden="true"
+      strokeWidth={1.6}
+      className={`h-3 w-3 shrink-0 -rotate-90 ${active ? "text-gold-bright" : "text-ash"}`}
+    />
+  );
+}
 
 export function Nav() {
   const pathname = usePathname();
@@ -70,17 +80,25 @@ export function Nav() {
           <ul className="hidden items-center gap-1 lg:flex">
             {navLinks.map((link) => {
               const active = isActive(link.href);
+              const isServices = link.href === "/services";
               return (
-                <li key={link.href}>
+                <li key={link.href} className="relative group">
                   <Link
                     href={link.href}
                     data-cursor="link"
                     aria-current={active ? "page" : undefined}
-                    className={`type-nav relative inline-flex min-h-[40px] items-center rounded-full px-3 py-2 transition-colors duration-400 ${
+                    className={`type-nav relative inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 py-2 transition-colors duration-400 ${
                       active ? "text-gold-bright" : "text-bone/65 hover:text-bone"
                     }`}
                   >
                     {link.label}
+                    {isServices && (
+                      <ChevronDown
+                        aria-hidden="true"
+                        strokeWidth={1.6}
+                        className="h-3 w-3 text-ash transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180"
+                      />
+                    )}
                     {active && (
                       <motion.span
                         layoutId="nav-active"
@@ -89,6 +107,37 @@ export function Nav() {
                       />
                     )}
                   </Link>
+
+                  {/* Services dropdown: hover for a mouse, focus-within for a
+                      keyboard. It is display-only until then, so it can never
+                      cover the hero or trap a tap. */}
+                  {isServices && (
+                    <div className="pointer-events-none invisible absolute left-1/2 top-full w-[18rem] -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-200 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100">
+                      <div className="glass glass-edge glass-gold overflow-hidden rounded-2xl p-2">
+                        <ul aria-label="Services">
+                          {servicePages.map((service) => (
+                            <li key={service.href}>
+                              <Link
+                                href={service.href}
+                                data-cursor="link"
+                                aria-current={
+                                  pathname === service.href ? "page" : undefined
+                                }
+                                className={`flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-[0.92rem] transition-colors ${
+                                  pathname === service.href
+                                    ? "bg-veil text-gold-bright"
+                                    : "text-bone/80 hover:bg-veil hover:text-gold-bright"
+                                }`}
+                              >
+                                {service.label}
+                                <ArrowChevron active={pathname === service.href} />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
                 </li>
               );
             })}
