@@ -14,7 +14,7 @@ export function Footer() {
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-12 pb-16 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-3">
-            <Logo variant="full" className="h-24" />
+            <Logo variant="full" className="h-36" />
             <p className="mt-6 max-w-sm text-[0.95rem] leading-[1.8] text-ash">
               Gold and silver buyers in Hyderabad. We buy old, broken and
               pledged gold and old silver at five branches and by doorstep
