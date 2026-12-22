@@ -30,15 +30,20 @@ type Params = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const content = branchContent.find((entry) => entry.slug === slug);
-  if (!content) return {};
+  const branch = branches.find((entry) => entry.slug === slug);
+  if (!content || !branch) return {};
+  const area = branch.area;
 
   return pageMetadata({
     title: content.metaTitle,
     description: content.metaDescription,
     path: `/locations/${slug}`,
     keywords: [
-      `gold buyers in ${slug.replace(/-/g, " ")}`,
-      `gold buyers ${slug.replace(/-/g, " ")}`,
+      `gold buyers in ${area}`,
+      `old gold buyers in ${area}`,
+      `silver buyers in ${area}`,
+      `sell gold in ${area}`,
+      `gold buyers near ${area}`,
     ],
     // Uses the default 1200×630 share image: the branch artwork is portrait
     // and looked cropped in link previews.
@@ -67,6 +72,7 @@ export default async function BranchPage({ params }: Params) {
         intro={content.intro}
         crumbs={crumbs}
         directions={branch.directions}
+        branchSlug={branch.slug}
         note={site.hoursNote}
       />
 
@@ -283,7 +289,8 @@ export default async function BranchPage({ params }: Params) {
 
       <CtaBand
         branchSlug={branch.slug}
-        title={`Sell gold at our ${branch.name} branch`}
+        title={`Sell gold or silver at our ${branch.name} branch`}
+        copy={`Walk into our ${branch.name} branch with your gold or silver and a photo ID. Free valuation, no appointment, and you decide only after you hear the price.`}
       />
 
       <RelatedLinks

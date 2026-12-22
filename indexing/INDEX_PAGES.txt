@@ -1,0 +1,135 @@
+AK GOLD COMPANY — PAGES RECOMMENDED FOR INDEXING
+Generated: 22 December 2026
+Canonical host: https://akgoldcompany.com
+Source: production build crawled on 127.0.0.1:3000 (28 sitemap URLs, all HTTP 200).
+Second audit update (22 Dec 2026): 404 conflict fixed on the local build; live domain still runs an older build (24 URLs). See FINAL_INDEXING_READINESS_REPORT.md.
+Indexing status here is a recommendation. Confirmed search-engine indexing is unknown until Google Search Console reports it.
+
+INDEX – HIGH PRIORITY (11)
+1. https://akgoldcompany.com
+   Page: Homepage
+   Category: Homepage | Primary keyword: gold buyers in hyderabad
+3. https://akgoldcompany.com/sell-gold-hyderabad
+   Page: Sell Gold in Hyderabad
+   Category: Gold buying page | Primary keyword: sell gold in hyderabad
+4. https://akgoldcompany.com/gold-buyers-in-hyderabad
+   Page: Gold Buyers in Hyderabad (Comparison Guide)
+   Category: Gold buying page (local comparison) | Primary keyword: gold buyers in hyderabad
+5. https://akgoldcompany.com/old-gold-buyers-hyderabad
+   Page: Old Gold Buyers in Hyderabad
+   Category: Old gold buying page | Primary keyword: old gold buyers in hyderabad
+6. https://akgoldcompany.com/broken-gold-buyers-hyderabad
+   Page: Broken Gold Buyers in Hyderabad
+   Category: Broken gold buying page | Primary keyword: broken gold buyers hyderabad
+10. https://akgoldcompany.com/silver-buyers-in-hyderabad
+   Page: Silver Buyers in Hyderabad
+   Category: Silver buying page (main) | Primary keyword: silver buyers in hyderabad
+11. https://akgoldcompany.com/doorstep-gold-buying-hyderabad
+   Page: Doorstep Gold Buying in Hyderabad
+   Category: Doorstep gold buying page | Primary keyword: doorstep gold buying hyderabad
+12. https://akgoldcompany.com/doorstep-silver-buying-hyderabad
+   Page: Doorstep Silver Buying in Hyderabad
+   Category: Doorstep silver buying page | Primary keyword: doorstep silver buying hyderabad
+13. https://akgoldcompany.com/locations
+   Page: Locations Hub (5 Branches)
+   Category: Location hub page | Primary keyword: gold buying branches in hyderabad
+14. https://akgoldcompany.com/locations/kukatpally
+   Page: Kukatpally Branch
+   Category: Branch page (verified) | Primary keyword: gold buyers in kukatpally
+16. https://akgoldcompany.com/locations/chinthal
+   Page: Chinthal Branch
+   Category: Branch page (verified) | Primary keyword: gold buyers in chinthal
+
+INDEX – MEDIUM PRIORITY (14)
+2. https://akgoldcompany.com/services
+   Page: Gold & Silver Buying Services Hub
+   Category: Services hub | Primary keyword: gold buying services in hyderabad
+7. https://akgoldcompany.com/gold-jewellery-buyers-hyderabad
+   Page: Gold Jewellery Buyers in Hyderabad
+   Category: Gold jewellery buying page | Primary keyword: gold jewellery buyers hyderabad
+8. https://akgoldcompany.com/release-pledged-gold-hyderabad
+   Page: Release Pledged Gold in Hyderabad
+   Category: Pledged gold page | Primary keyword: release pledged gold hyderabad
+15. https://akgoldcompany.com/locations/chanda-nagar
+   Page: Chanda Nagar Branch
+   Category: Branch page (verified) | Primary keyword: gold buyers in chanda nagar
+17. https://akgoldcompany.com/locations/beeramguda
+   Page: Beeramguda Branch
+   Category: Branch page (verified) | Primary keyword: gold buyers in beeramguda
+18. https://akgoldcompany.com/locations/punjagutta
+   Page: Punjagutta Branch
+   Category: Branch page (verified) | Primary keyword: gold buyers in punjagutta
+19. https://akgoldcompany.com/faq
+   Page: FAQ Hub
+   Category: FAQ page | Primary keyword: sell gold in hyderabad faq
+20. https://akgoldcompany.com/about
+   Page: About Us
+   Category: About Us | Primary keyword: about ak gold company
+21. https://akgoldcompany.com/contact
+   Page: Contact Us
+   Category: Contact Us | Primary keyword: contact ak gold company
+23. https://akgoldcompany.com/blog/selling-gold-without-bill-hyderabad
+   Page: Selling Gold Without a Bill in Hyderabad
+   Category: Blog article (educational) | Primary keyword: sell gold without bill in hyderabad
+24. https://akgoldcompany.com/blog/why-gold-buyers-deduct-making-charges
+   Page: Why Gold Buyers Deduct Making Charges
+   Category: Blog article (educational) | Primary keyword: why do gold buyers deduct making charges
+25. https://akgoldcompany.com/blog/how-much-for-10-grams-of-gold-hyderabad
+   Page: How Much for 10 Grams of Gold in Hyderabad
+   Category: Blog article (educational) | Primary keyword: how much will i get for 10 grams of gold in hyderabad
+26. https://akgoldcompany.com/blog/old-gold-vs-broken-gold-price-per-gram
+   Page: Old Gold vs Broken Gold Price Per Gram
+   Category: Blog article (educational) | Primary keyword: old gold price per gram hyderabad
+27. https://akgoldcompany.com/blog/selling-gold-documents-cash-limits-hyderabad
+   Page: Documents & Cash Limits When Selling Gold
+   Category: Blog article (educational) | Primary keyword: cash limit for selling gold in india
+
+INDEX – LOW PRIORITY (2)
+22. https://akgoldcompany.com/blog
+   Page: Guides Hub
+   Category: Blog hub | Primary keyword: gold selling guides hyderabad
+28. https://akgoldcompany.com/privacy
+   Page: Privacy Page
+   Category: Legal page | Primary keyword: ak gold company privacy policy
+
+REVIEW – KEEP INDEXED, NEEDS OWNER INPUT (1)
+9. https://akgoldcompany.com/gold-rate-today-hyderabad
+   Page: Gold Rate in Hyderabad Today
+   Category: Gold rate reference page | Primary keyword: gold rate today hyderabad
+   Note: Keep indexed and in the sitemap. No verified gold-rate source exists (no prices invented). Accurate title/description proposed, not applied: title 'Gold Rate in Hyderabad: How It Is Set and Checked | AK Gold' (59 chars); description 'Gold rates in Hyderabad change every working day. See how 22K, 24K and 18K rates are set, why buy-back rates differ, and call or WhatsApp for today's rate.' (155 chars). Owner approval needed. Alternatively, owner supplies a verified daily rate process. See FINAL_INDEXING_READINESS_REPORT.md and GOOGLE_SEARCH_CONSOLE_SUBMISSION_LIST.txt category 2.
+
+SUMMARY
+- Recommended for indexing: 27 URLs (11 high, 14 medium, 2 low).
+- Keep indexed but review first: 1 URL.
+- Recommended NOINDEX among existing content pages: 0.
+- Recommended CONSOLIDATE (merge): 0. Two pages share the head term 'gold buyers in hyderabad' (homepage and /gold-buyers-in-hyderabad); they have different intent and should stay separate. See CONSOLIDATION_REQUIRED.txt.
+
+ALL URLS (copy list, 27 index recommendations + 1 review)
+https://akgoldcompany.com
+https://akgoldcompany.com/sell-gold-hyderabad
+https://akgoldcompany.com/gold-buyers-in-hyderabad
+https://akgoldcompany.com/old-gold-buyers-hyderabad
+https://akgoldcompany.com/broken-gold-buyers-hyderabad
+https://akgoldcompany.com/silver-buyers-in-hyderabad
+https://akgoldcompany.com/doorstep-gold-buying-hyderabad
+https://akgoldcompany.com/doorstep-silver-buying-hyderabad
+https://akgoldcompany.com/locations
+https://akgoldcompany.com/locations/kukatpally
+https://akgoldcompany.com/locations/chinthal
+https://akgoldcompany.com/services
+https://akgoldcompany.com/gold-jewellery-buyers-hyderabad
+https://akgoldcompany.com/release-pledged-gold-hyderabad
+https://akgoldcompany.com/locations/chanda-nagar
+https://akgoldcompany.com/locations/beeramguda
+https://akgoldcompany.com/locations/punjagutta
+https://akgoldcompany.com/faq
+https://akgoldcompany.com/about
+https://akgoldcompany.com/contact
+https://akgoldcompany.com/blog/selling-gold-without-bill-hyderabad
+https://akgoldcompany.com/blog/why-gold-buyers-deduct-making-charges
+https://akgoldcompany.com/blog/how-much-for-10-grams-of-gold-hyderabad
+https://akgoldcompany.com/blog/old-gold-vs-broken-gold-price-per-gram
+https://akgoldcompany.com/blog/selling-gold-documents-cash-limits-hyderabad
+https://akgoldcompany.com/blog
+https://akgoldcompany.com/privacy
+https://akgoldcompany.com/gold-rate-today-hyderabad

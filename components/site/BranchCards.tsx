@@ -8,7 +8,10 @@ export function BranchCards({ compact = false }: { compact?: boolean }) {
     <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 xl:gap-5">
       {branches.map((branch) => (
         <li key={branch.slug} className="h-full">
-          <article className="glass glass-gold group flex h-full flex-col overflow-hidden rounded-[1.4rem] p-6 transition-all duration-700 hover:-translate-y-1 hover:border-gold/45">
+          <article
+            data-branch={branch.slug}
+            className="glass glass-gold group flex h-full flex-col overflow-hidden rounded-[1.4rem] p-6 transition-all duration-700 hover:-translate-y-1 hover:border-gold/45"
+          >
             <div className="flex items-start justify-between gap-3">
               <div>
                 <BilingualHeading
@@ -82,7 +85,7 @@ export function BranchList() {
   return (
     <ul className="divide-y divide-line-soft border-y border-line-soft">
       {branches.map((branch) => (
-        <li key={branch.slug}>
+        <li key={branch.slug} data-branch={branch.slug}>
           <Link
             href={`/locations/${branch.slug}`}
             className="group flex items-start justify-between gap-5 py-5 transition-colors"

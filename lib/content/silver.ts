@@ -166,6 +166,14 @@ export const silverSections: ContentSection[] = [
 
 export const silverFaqs = [
   {
+    q: "Where can I sell old silver in Hyderabad?",
+    a: "You can sell old silver at all five AK Gold Company branches — Kukatpally, Chanda Nagar, Chinthal, Beeramguda and Punjagutta — or request a doorstep visit. Each item is weighed and checked for purity in front of you, and you can decline the offer after hearing the price.",
+  },
+  {
+    q: "Can I request doorstep silver buying in Hyderabad?",
+    a: "Yes. Call or WhatsApp us with what you have, your area and pincode. We confirm whether your area is covered, the time and any visit charge before the visit. The silver is weighed, checked and valued in front of you at home, and there is no obligation to sell.",
+  },
+  {
     q: "Do you buy silver in Hyderabad?",
     a: "Yes. AK Gold Company buys silver jewellery, coins, bars, utensils and old silver articles at our five Hyderabad branches. Call or WhatsApp us with a rough idea of what you have and we will tell you which branch to visit and the rate in force that day.",
   },
@@ -200,6 +208,7 @@ export const silverFaqs = [
 ];
 
 export const silverRelated = [
+  { href: "/doorstep-silver-buying-hyderabad", label: "Doorstep silver buying" },
   { href: "/sell-gold-hyderabad", label: "Sell gold in Hyderabad" },
   { href: "/old-gold-buyers-hyderabad", label: "Old gold buyers in Hyderabad" },
   { href: "/gold-rate-today-hyderabad", label: "Gold rate in Hyderabad today" },

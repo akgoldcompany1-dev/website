@@ -42,29 +42,20 @@ const telugu = Noto_Sans_Telugu({
   preload: false,
 });
 
+// Route-level metadata (title, description, canonical, Open Graph and robots)
+// is set on every page through pageMetadata() in lib/seo.ts. The root layout
+// keeps only shared defaults, so the 404 page does not inherit the homepage
+// title, canonical or an "index, follow" robots tag.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Gold Buyers in Hyderabad | Sell Gold for Instant Cash | AK Gold",
+    default: "AK Gold Company",
     template: "%s",
   },
-  description:
-    "Sell gold in Hyderabad with free purity testing and a price based on today's market rate. Five branches across Hyderabad. Cash or bank transfer the same day.",
   applicationName: site.name,
   authors: [{ name: site.name, url: SITE_URL }],
   creator: site.name,
   publisher: site.name,
-  keywords: [
-    "gold buyers in hyderabad",
-    "sell gold in hyderabad",
-    "old gold buyers hyderabad",
-    "broken gold buyers hyderabad",
-    "gold jewellery buyers hyderabad",
-    "gold buyers kukatpally",
-    "gold buyers chanda nagar",
-    "gold rate today hyderabad",
-  ],
-  alternates: { canonical: SITE_URL },
   // Square PNG icons at the 48 px multiples Google Search asks for. The
   // 180 px file is the Apple touch icon, and app/icon.png stays as the
   // fallback for browsers that ignore the list.
@@ -77,35 +68,6 @@ export const metadata: Metadata = {
     apple: [
       { url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    url: SITE_URL,
-    siteName: site.name,
-    title: "Gold Buyers in Hyderabad | Sell Gold for Instant Cash | AK Gold",
-    description:
-      "Free purity testing, market-linked rates and same-day payment at five Hyderabad branches. Old, broken and pledged gold accepted.",
-    images: [
-      {
-        url: `${SITE_URL}/images/og-ak-gold.jpg`,
-        width: 1200,
-        height: 630,
-        alt: site.name,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Gold Buyers in Hyderabad | AK Gold Company",
-    description:
-      "Sell old, broken or pledged gold at five Hyderabad branches. Free valuation, payment the same day.",
-    images: [`${SITE_URL}/images/og-ak-gold.jpg`],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   // OWNER ACTION: paste the Google Search Console HTML tag here once the
   // property is verified; nothing else is needed to prove ownership.

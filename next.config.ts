@@ -31,6 +31,17 @@ const nextConfig: NextConfig = {
       { source: "/home", destination: "/", permanent: true },
       { source: "/index.php", destination: "/", permanent: true },
       { source: "/sell-gold", destination: "/sell-gold-hyderabad", permanent: true },
+      // Legacy /branches/<area> URLs map to the five verified branch pages.
+      // Only verified branches are listed: an unknown area such as Manikonda
+      // must return 404, not redirect to a branch page that does not exist.
+      { source: "/branches", destination: "/locations", permanent: true },
+      { source: "/branches/kukatpally", destination: "/locations/kukatpally", permanent: true },
+      { source: "/branches/chanda-nagar", destination: "/locations/chanda-nagar", permanent: true },
+      { source: "/branches/chinthal", destination: "/locations/chinthal", permanent: true },
+      { source: "/branches/beeramguda", destination: "/locations/beeramguda", permanent: true },
+      { source: "/branches/punjagutta", destination: "/locations/punjagutta", permanent: true },
+      { source: "/doorstep-gold-buying", destination: "/doorstep-gold-buying-hyderabad", permanent: true },
+      { source: "/doorstep-silver-buying", destination: "/doorstep-silver-buying-hyderabad", permanent: true },
       { source: "/old-gold", destination: "/old-gold-buyers-hyderabad", permanent: true },
       { source: "/gold-rate", destination: "/gold-rate-today-hyderabad", permanent: true },
     ];

@@ -151,6 +151,7 @@ export const serviceContent: ServicePage[] = [
       { href: "/release-pledged-gold-hyderabad", label: "Release pledged gold" },
       { href: "/gold-rate-today-hyderabad", label: "Gold rate in Hyderabad today" },
       { href: "/gold-buyers-in-hyderabad", label: "Comparing gold buyers in Hyderabad" },
+      { href: "/doorstep-gold-buying-hyderabad", label: "Doorstep gold buying in Hyderabad" },
     ],
     serviceType: "Gold buying",
     heroNote: "Free valuation · No appointment · Five Hyderabad branches",
@@ -554,9 +555,9 @@ export const serviceContent: ServicePage[] = [
   {
     slug: "/gold-rate-today-hyderabad",
     keyword: "gold rate today hyderabad",
-    metaTitle: "Gold Rate in Hyderabad Today — 22K & 24K per Gram | AK Gold",
+    metaTitle: "Gold Rate in Hyderabad: How It Is Set and Checked | AK Gold",
     metaDescription:
-      "Today's gold rate in Hyderabad for 22K, 24K and 18K per gram and per 10 grams, plus what the rate actually means when you sell old gold.",
+      "Gold rates in Hyderabad change every working day. See how 22K, 24K and 18K rates are set, why buy-back rates differ, and call or WhatsApp for today's rate.",
     h1: "Gold Rate in Hyderabad Today",
     eyebrow: "Live rate · Hyderabad",
     intro: [

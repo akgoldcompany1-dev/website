@@ -38,7 +38,7 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold/70" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-gold-bright" />
             </span>
-            <span className="eyebrow">Gold Buyers in Hyderabad — Five Branches</span>
+            <span className="eyebrow">Gold &amp; Silver Buyers in Hyderabad — Five Branches</span>
           </div>
 
           <BilingualHeading
@@ -52,9 +52,9 @@ export function Hero() {
           </BilingualHeading>
 
           <p className="mt-5 max-w-[32rem] text-[0.93rem] leading-[1.75] text-ash sm:text-[0.97rem]">
-            Sell old, broken or pledged gold at any of our five Hyderabad
-            branches. Free purity testing in front of you, a price based on
-            today&apos;s market rate, and payment the same day.
+            Sell old, broken or pledged gold — or old silver — at any of our
+            five Hyderabad branches. Free purity testing in front of you, a
+            price based on today&apos;s market rate, and payment the same day.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">

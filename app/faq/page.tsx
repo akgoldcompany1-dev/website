@@ -14,11 +14,16 @@ const crumbs = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: "Sell Gold in Hyderabad — FAQs on Price, Purity & Payment | AK Gold",
+  title: "Sell Gold & Silver in Hyderabad — FAQs | AK Gold Company",
   description:
-    "How gold price is calculated, whether you need a bill, what documents to bring, and how payment works. Straight answers from a Hyderabad gold buyer.",
+    "How gold and silver are valued, whether you need a bill, what to bring, doorstep service and payment. Straight answers from a Hyderabad buyer.",
   path: "/faq",
-  keywords: ["sell gold hyderabad", "gold selling questions hyderabad"],
+  keywords: [
+    "sell gold hyderabad",
+    "sell silver hyderabad",
+    "gold selling questions hyderabad",
+    "gold buyers hyderabad faq",
+  ],
 });
 
 export default function FaqPage() {
@@ -26,9 +31,9 @@ export default function FaqPage() {
     <PageShell>
       <PageHero
         eyebrow="Questions · Hyderabad"
-        h1="Selling Gold in Hyderabad: Straight Answers"
+        h1="Selling Gold and Silver in Hyderabad: Straight Answers"
         intro={[
-          "These are the questions we are asked at the counter every day — whether a bill is needed, why the offer is lower than the showroom rate, what documents to bring and how large payments work.",
+          "These are the questions we are asked at the counter every day — whether a bill is needed, why the offer is lower than the showroom rate, what documents to bring, how silver is valued, how doorstep visits work and how large payments are handled.",
           "Nothing here is a sales pitch. Where a rule can change or depends on your situation, we say so and point you to someone qualified to confirm it.",
         ]}
         crumbs={crumbs}
@@ -132,9 +137,9 @@ export default function FaqPage() {
         data={graph([
           webPageNode({
             path: "/faq",
-            title: "Selling Gold in Hyderabad — FAQs",
+            title: "Selling Gold and Silver in Hyderabad — FAQs",
             description:
-              "Answers on gold pricing, purity testing, documents and payment for sellers in Hyderabad.",
+              "Answers on gold and silver pricing, purity testing, documents, doorstep service and payment for sellers in Hyderabad.",
           }),
           breadcrumbNode(crumbs),
           faqNode(

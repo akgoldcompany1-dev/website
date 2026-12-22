@@ -16,9 +16,10 @@ export function Footer() {
           <div className="lg:col-span-3">
             <Logo variant="full" className="h-16" />
             <p className="mt-6 max-w-xs text-[0.84rem] leading-[1.8] text-ash">
-              Gold buyers in Hyderabad. We buy old, broken and pledged gold at
-              five branches, with the weight, purity and price shown to you
-              before you decide.
+              Gold and silver buyers in Hyderabad. We buy old, broken and
+              pledged gold and old silver at five branches and by doorstep
+              service, with the weight, purity and price shown to you before
+              you decide.
             </p>
             <div className="mt-6 flex flex-col gap-3">
               <a
@@ -156,13 +157,19 @@ export function Footer() {
           </p>
           <div className="flex flex-wrap items-center gap-5">
             <span className="text-[0.55rem] uppercase tracking-[0.24em] text-ash">
-              Gold Buyers · Hyderabad, Telangana
+              Gold & Silver Buyers · Hyderabad, Telangana
             </span>
             <Link
               href="/contact"
               className="text-[0.55rem] uppercase tracking-[0.24em] text-ash transition-colors hover:text-gold-bright"
             >
               Contact
+            </Link>
+            <Link
+              href="/privacy"
+              className="text-[0.55rem] uppercase tracking-[0.24em] text-ash transition-colors hover:text-gold-bright"
+            >
+              Privacy
             </Link>
             <a
               href="#main"

@@ -103,7 +103,11 @@ export default function ContactPage() {
               </div>
               <ul className="mt-4 space-y-4">
                 {branches.map((branch) => (
-                  <li key={branch.slug} className="border-b border-line-soft pb-4 last:border-0 last:pb-0">
+                  <li
+                    key={branch.slug}
+                    data-branch={branch.slug}
+                    className="border-b border-line-soft pb-4 last:border-0 last:pb-0"
+                  >
                     <p className="text-[0.85rem] text-bone/90">{branch.fullName}</p>
                     <address className="mt-1 not-italic text-[0.75rem] leading-relaxed text-ash">
                       {branch.streetAddress}, {branch.locality} {branch.pincode}

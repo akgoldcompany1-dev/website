@@ -21,7 +21,7 @@ export function Logo({ className = "", variant = "full" }: LogoProps) {
       src={sources[variant].src}
       width={sources[variant].width}
       height={sources[variant].height}
-      alt="AK Gold Company — Trusted Gold Buyers"
+      alt="AK Gold Company — Gold and Silver Buyers in Hyderabad"
       draggable={false}
       decoding="async"
       className={`brand-logo w-auto select-none ${className}`}

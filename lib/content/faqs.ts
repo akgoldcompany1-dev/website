@@ -1,3 +1,5 @@
+import { site } from "@/lib/site";
+
 /**
  * Gold-selling FAQs. These replace the financial-planning content that was on
  * the live WordPress /faq/ page. Answers avoid legal or tax certainty: where a
@@ -127,11 +129,66 @@ export const faqs: Faq[] = [
     q: "Can I sell gold on behalf of someone else?",
     a: "Yes, with their government photo ID and a short written authorisation. Lenders and gold buyers both require this, because the purchase has to record who the gold came from.",
   },
+  {
+    group: "Visiting us",
+    q: "Can I sell gold or silver from home in Hyderabad?",
+    a: "Yes, by requesting a doorstep visit. Call or WhatsApp us with what you have, the approximate weight, your area and pincode. We confirm whether your area is covered, the time and any visit charge before the visit. The items are weighed, tested and valued in front of you at home, and you can decline the offer.",
+  },
+  {
+    group: "Visiting us",
+    q: "Does AK Gold Company buy silver?",
+    a: "Yes. AK Gold Company buys old silver jewellery, silver ornaments, eligible silver articles, silver coins, bars, utensils and pooja items at all five branches and by doorstep request. Each item is weighed and checked for purity in front of you.",
+  },
+  {
+    group: "Gold, silver and AK Gold Company",
+    q: "Where can I sell old gold in Hyderabad?",
+    a: "You can sell old gold at any of AK Gold Company's five branches: Kukatpally (opposite ISKCON Temple), Chanda Nagar (opposite HDFC Bank), Chinthal (Dee Nagar, Quthbullapur), Beeramguda (Ramchandra Reddy Nagar) and Punjagutta (6-3-709, 1st floor, Officers Colony). You can also request a doorstep visit. Weighing, purity testing and the calculation are free, and you can decline the offer and take your gold home.",
+  },
+  {
+    group: "Gold, silver and AK Gold Company",
+    q: "Who buys old gold jewellery in Hyderabad?",
+    a: "AK Gold Company buys old and used gold jewellery in Hyderabad at its five branches and by doorstep request. Old, inherited, mismatched and single-piece jewellery is valued on weight and tested purity at the rate in force that day. AK Gold Company is a gold and silver buying company, not a jewellery showroom or a lender.",
+  },
+  {
+    group: "Gold, silver and AK Gold Company",
+    q: "Where can I sell broken gold ornaments?",
+    a: "Broken chains, bent bangles, single earrings and damaged ornaments can be sold at any of our five Hyderabad branches, or by doorstep request. Damage does not remove gold: each piece is weighed and tested for purity. Soldered joints or mixed-metal parts can lower the tested reading, and that reading is shown to you before the price is calculated.",
+  },
+  {
+    group: "Gold, silver and AK Gold Company",
+    q: "Can I sell used gold jewellery?",
+    a: "Yes. Used gold jewellery, old ornaments and eligible gold coins are bought at all five branches. The piece does not need to be new, complete or part of a set — each item is valued on its own weight and tested purity.",
+  },
+  {
+    group: "Gold, silver and AK Gold Company",
+    q: "Which AK Gold Company branches buy gold?",
+    a: "All five branches buy gold: Kukatpally, Chanda Nagar, Chinthal, Beeramguda and Punjagutta. The process and the per-gram rate are the same at each counter. Choose the branch nearest to you, or call or WhatsApp us and we will tell you which one suits your area.",
+  },
+  {
+    group: "Gold, silver and AK Gold Company",
+    q: "Where can I sell old silver in Hyderabad?",
+    a: "You can sell old silver at all five AK Gold Company branches, or request a doorstep visit. Silver jewellery, ornaments, utensils and pooja items, coins and bars are weighed and checked for purity in front of you. Silver-plated items and German silver are not bought.",
+  },
+  {
+    group: "Gold, silver and AK Gold Company",
+    q: "What is AK Gold Company?",
+    a: "AK Gold Company is a gold and silver buying company in Hyderabad, Telangana. It buys old, used and broken gold jewellery, eligible gold coins, old silver jewellery, silver ornaments and eligible silver articles from customers at five branches and by doorstep service. It is not a jewellery showroom, a manufacturer, a lender or a gold investment company.",
+  },
+  {
+    group: "Gold, silver and AK Gold Company",
+    q: "Does AK Gold Company offer doorstep service?",
+    a: "Yes. You can request a doorstep valuation for gold or silver by phone or WhatsApp. Share what you have, your area and pincode. We confirm whether your area is covered, the time and any visit charge before the visit. Pledged gold is handled at our branches only.",
+  },
+  {
+    group: "Gold, silver and AK Gold Company",
+    q: "How do I contact AK Gold Company?",
+    a: `Call or WhatsApp ${site.phoneDisplay}, email ${site.email}, or visit any of our five branches. Branches accept walk-ins; call before you travel so we can confirm the counter is open and the rate for the day.`,
+  },
 ];
 
 export const faqGroups = Array.from(new Set(faqs.map((f) => f.group)));
 
-/** The ten answers used on the homepage FAQ block. */
+/** The answers used on the homepage FAQ block. */
 export const homeFaqs = [
   faqs[0],
   faqs[4],

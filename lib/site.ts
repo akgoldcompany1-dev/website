@@ -278,6 +278,16 @@ export const servicePages = [
     label: "Silver Buyers",
     short: "Silver",
   },
+  {
+    href: "/doorstep-gold-buying-hyderabad",
+    label: "Doorstep Gold Buying",
+    short: "Doorstep gold",
+  },
+  {
+    href: "/doorstep-silver-buying-hyderabad",
+    label: "Doorstep Silver Buying",
+    short: "Doorstep silver",
+  },
 ];
 
 export const services = [

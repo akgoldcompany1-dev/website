@@ -72,6 +72,7 @@ export function PageHero({
   note,
   children,
   directions,
+  branchSlug,
 }: {
   eyebrow: string;
   h1: string;
@@ -80,6 +81,7 @@ export function PageHero({
   note?: string;
   children?: ReactNode;
   directions?: string;
+  branchSlug?: string;
 }) {
   return (
     <section className="grain relative isolate overflow-hidden bg-ink pb-14 pt-28 sm:pb-20 sm:pt-32">
@@ -113,6 +115,7 @@ export function PageHero({
           <a
             href={site.phoneHref}
             data-track="call"
+            data-branch={branchSlug}
             className="group inline-flex items-center gap-2.5 rounded-full bg-[linear-gradient(135deg,#f9edd2,#e0bd76_38%,#c79b45_68%,#8f6a24)] px-6 py-3.5 text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-on-gold shadow-[0_20px_45px_-20px_rgba(216,178,100,0.75)] transition-all duration-500 hover:brightness-[1.06]"
           >
             <Phone className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
@@ -123,6 +126,7 @@ export function PageHero({
             target="_blank"
             rel="noopener noreferrer"
             data-track="whatsapp"
+            data-branch={branchSlug}
             className="glass glass-edge glass-gold inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-[0.68rem] uppercase tracking-[0.2em] text-bone transition-all duration-500 hover:text-gold-bright"
           >
             <WhatsAppIcon className="h-3.5 w-3.5 text-gold" />
@@ -134,6 +138,7 @@ export function PageHero({
               target="_blank"
               rel="noopener noreferrer"
               data-track="directions"
+              data-branch={branchSlug}
               className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3.5 text-[0.66rem] uppercase tracking-[0.18em] text-bone/80 transition-colors hover:border-gold/45 hover:text-gold-bright"
             >
               <MapPin className="h-3.5 w-3.5 text-gold" strokeWidth={1.6} aria-hidden="true" />
@@ -227,6 +232,7 @@ export function CtaBand({
               <a
                 href={site.phoneHref}
                 data-track="call"
+                data-branch={branch.slug}
                 className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(135deg,#f9edd2,#e0bd76_38%,#c79b45_68%,#8f6a24)] px-6 py-3.5 text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-on-gold transition-all duration-500 hover:brightness-[1.06]"
               >
                 <Phone className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
@@ -237,6 +243,7 @@ export function CtaBand({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track="whatsapp"
+                data-branch={branch.slug}
                 className="inline-flex items-center justify-center gap-2.5 rounded-full border border-line px-6 py-3.5 text-[0.66rem] uppercase tracking-[0.2em] text-bone/85 transition-colors hover:border-gold/45 hover:text-gold-bright"
               >
                 <WhatsAppIcon className="h-3.5 w-3.5 text-gold" />
@@ -247,6 +254,7 @@ export function CtaBand({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track="directions"
+                data-branch={branch.slug}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3.5 text-[0.66rem] uppercase tracking-[0.18em] text-bone/70 transition-colors hover:border-gold/45 hover:text-gold-bright"
               >
                 <MapPin className="h-3.5 w-3.5 text-gold" strokeWidth={1.6} aria-hidden="true" />

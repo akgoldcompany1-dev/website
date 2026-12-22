@@ -45,13 +45,22 @@ export function TrackedActions() {
       const linkUrl =
         element instanceof HTMLAnchorElement ? element.href : undefined;
 
+      // Branch attribution: an explicit data-branch on the button or a parent
+      // card wins; otherwise a click on a branch page is credited to that branch.
+      const branchEl = element.closest?.("[data-branch]");
+      const pathBranch = window.location.pathname.match(/^\/locations\/([^/]+)/)?.[1];
+      const branch = branchEl?.getAttribute("data-branch") || pathBranch || undefined;
+
       if (action === "call") {
         // Sends AW-18626517686/uLrZCPqM8skdELa16LFF. Guarded against a
         // double tap producing two conversions.
         reportCallConversion(linkUrl);
       }
 
-      trackEvent(action, { link_url: linkUrl });
+      trackEvent(action, {
+        link_url: linkUrl,
+        ...(branch ? { branch } : {}),
+      });
     };
 
     document.addEventListener("click", onClick, { capture: true });

@@ -15,11 +15,14 @@ export const staticRoutes: { path: string; priority: number; changeFrequency: "d
   { path: "/release-pledged-gold-hyderabad", priority: 0.85, changeFrequency: "monthly" },
   { path: "/gold-rate-today-hyderabad", priority: 0.85, changeFrequency: "daily" },
   { path: "/silver-buyers-in-hyderabad", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/doorstep-gold-buying-hyderabad", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/doorstep-silver-buying-hyderabad", priority: 0.85, changeFrequency: "monthly" },
   { path: "/locations", priority: 0.9, changeFrequency: "monthly" },
   { path: "/faq", priority: 0.8, changeFrequency: "monthly" },
   { path: "/about", priority: 0.6, changeFrequency: "yearly" },
   { path: "/contact", priority: 0.8, changeFrequency: "yearly" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
 ];
 
 export const serviceRoutes = serviceContent.map((page) => page.slug);
@@ -37,7 +40,7 @@ export const allRoutes = [
 ];
 
 /** Last content review date, used as sitemap lastModified. */
-export const lastUpdated = "2026-12-12";
+export const lastUpdated = "2026-12-22";
 
 export const absoluteUrl = (path: string) =>
   `${SITE_URL}${path === "/" ? "" : path}`;

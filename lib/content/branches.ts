@@ -19,14 +19,15 @@ export type BranchContent = {
 export const branchContent: BranchContent[] = [
   {
     slug: "kukatpally",
-    metaTitle: "Gold Buyers in Kukatpally, Hyderabad | AK Gold Company",
+    metaTitle: "Gold & Silver Buyers in Kukatpally, Hyderabad | AK Gold",
     metaDescription:
-      "Our Kukatpally branch is opposite ISKCON Temple, Allwyn Colony. Free gold valuation, market-based rates and same-day payment. Call before you travel.",
+      "Kukatpally branch, opposite ISKCON Temple, Allwyn Colony. Buy gold and silver with free valuation, market-based rates and same-day payment. Call before you travel.",
     h1: "Gold Buyers in Kukatpally, Hyderabad",
     intro: [
       "Our Kukatpally counter sits opposite the ISKCON Temple in Allwyn Colony, a short auto ride from KPHB Colony and walking distance from the Kukatpally main road bus stops. It is the branch most of our customers use, and the one where the counter is busiest on weekend afternoons.",
       "Everything happens at the counter: your gold is weighed, tested for purity and priced while you watch. There is no separate back room and no courier bag. If you do not like the figure, you take your jewellery home.",
       "People come here for a specific reason — a wedding to fund, a school fee due, a loan to close, or simply a locker full of bangles nobody wears. Whatever the reason, the conversation stays about weight, purity and rate.",
+      "The counter also buys old silver jewellery, ornaments and utensils, weighed and checked in front of you in the same way.",
     ],
     directions: [
       "Landmark: directly opposite the ISKCON Temple, Allwyn Colony.",
@@ -81,14 +82,15 @@ export const branchContent: BranchContent[] = [
   },
   {
     slug: "chanda-nagar",
-    metaTitle: "Gold Buyers in Chanda Nagar & Miyapur | AK Gold Company",
+    metaTitle: "Gold & Silver Buyers in Chanda Nagar & Miyapur | AK Gold",
     metaDescription:
-      "Gold buying at Door No. 130/1, opposite HDFC Bank, Chandanagar — serving Miyapur, Lingampally and Gangaram. Free purity test, same-day payment.",
+      "Gold and silver buying at Door No. 130/1, opposite HDFC Bank, Chandanagar — serving Miyapur, Lingampally and Gangaram. Free purity test, same-day payment.",
     h1: "Gold Buyers in Chanda Nagar & Miyapur",
     intro: [
       "The Chanda Nagar branch is on the Miyapur side of the city, at Door No. 130/1 opposite HDFC Bank in Gangaram. If you live between Miyapur and Lingampally, this is usually faster than travelling into the centre of Hyderabad.",
       "That stretch of road has a lot of family jewellery passing through it — wedding sets from the 1990s, bangles bought at the old Miyapur market, gold kept for daughters' marriages. We value it on gold content, not on whether the design is still in fashion.",
       "The counter is on the ground floor, so there are no stairs to negotiate with a bag of jewellery. Weighing, testing and the written calculation all happen in front of you.",
+      "Old silver jewellery, ornaments and utensils are bought at this counter too, with the weight and purity checked in front of you.",
     ],
     directions: [
       "Landmark: opposite HDFC Bank, Gangaram, on the Chanda Nagar main road.",
@@ -143,14 +145,15 @@ export const branchContent: BranchContent[] = [
   },
   {
     slug: "chinthal",
-    metaTitle: "Gold Buyers in Chinthal & Quthbullapur | AK Gold Company",
+    metaTitle: "Gold & Silver Buyers in Chinthal & Quthbullapur | AK Gold",
     metaDescription:
-      "Sell gold at our Chinthal branch, Dee Nagar, Quthbullapur. Old gold, broken jewellery and coins bought at market-linked rates with no hidden cuts.",
+      "Sell gold or silver at our Chinthal branch, Dee Nagar, Quthbullapur. Old gold, broken jewellery, coins and old silver bought at market-linked rates with no hidden cuts.",
     h1: "Gold Buyers in Chinthal & Quthbullapur",
     intro: [
       "The Chinthal branch is a neighbourhood counter in Dee Nagar, Quthbullapur — the kind of place where you can walk in without booking a slot and talk to the same staff member from start to finish.",
       "It serves Chinthal, Quthbullapur, Suraram and the residential colonies along the Nizampet–Bachupally corridor. Most customers arrive with a small number of items: a chain, a couple of bangles, an old ring. Small transactions are welcome here and are treated exactly the same as large ones.",
       "If you have only two or three grams to sell, this is a sensible branch to use. There is no minimum quantity and no suggestion that a small sale is not worth the counter's time.",
+      "The Chinthal counter also buys old silver jewellery, ornaments and utensils; each piece is weighed and checked in front of you.",
     ],
     directions: [
       "Landmark: Dee Nagar, Chinthal, in the Quthbullapur area.",
@@ -197,14 +200,15 @@ export const branchContent: BranchContent[] = [
   },
   {
     slug: "beeramguda",
-    metaTitle: "Gold Buyers in Beeramguda & Patancheru | AK Gold Company",
+    metaTitle: "Gold & Silver Buyers in Beeramguda & Patancheru | AK Gold",
     metaDescription:
-      "Gold buying in Beeramguda, Ramchandra Reddy Nagar. Weights, purity and price shown to you before you agree. Payment by cash or bank transfer.",
+      "Gold and silver buying in Beeramguda, Ramchandra Reddy Nagar. Weights, purity and price shown to you before you agree. Payment by cash or bank transfer.",
     h1: "Gold Buyers in Beeramguda & Patancheru",
     intro: [
       "Beeramguda is our westernmost branch, in Ramchandra Reddy Nagar, serving the Patancheru corridor, Ameenpur and the BHEL township. For many customers here the alternative is a 45-minute trip to Kukatpally, which is exactly why this counter exists.",
       "The area has a mix of long-standing local families and newer residents working in the industrial belt. Both tend to bring straightforward items — old bangles, a chain, coins kept aside — and both get the same explanation of the arithmetic before any price is agreed.",
-      "We are not a pawnbroker and do not offer loans. This is a gold buying counter: you bring gold, we value it, you decide.",
+      "We are not a pawnbroker and do not offer loans. This is a buying counter: you bring gold or silver, we value it, you decide.",
+      "Along with gold, this counter buys old silver jewellery, ornaments and utensils, valued on weight and tested purity in front of you.",
     ],
     directions: [
       "Landmark: Ramchandra Reddy Nagar, Beeramguda.",
@@ -251,14 +255,15 @@ export const branchContent: BranchContent[] = [
   },
   {
     slug: "punjagutta",
-    metaTitle: "Gold Buyers in Punjagutta & Ameerpet | AK Gold Company",
+    metaTitle: "Gold & Silver Buyers in Punjagutta & Ameerpet | AK Gold",
     metaDescription:
-      "Visit our Punjagutta branch at 6-3-709, 1st floor, Officers Colony. Free valuation of old gold, coins and pledged jewellery. Call for timings.",
+      "Visit our Punjagutta branch at 6-3-709, 1st floor, Officers Colony. Free valuation of old gold, silver, coins and pledged jewellery. Call for timings.",
     h1: "Gold Buyers in Punjagutta & Ameerpet",
     intro: [
       "The Punjagutta office is on the first floor at 6-3-709, Officers Colony — a quieter setting than a street-front shop, which suits customers who would rather not discuss a sale in front of a crowd.",
       "It is the most central of our five locations, within reach of Ameerpet, Somajiguda, Banjara Hills, Khairatabad and Begumpet. Customers here often have a mix of old jewellery and pledged items, and want a longer conversation before deciding.",
       "Being on the first floor means stairs, so if that is difficult for you, the Kukatpally or Chanda Nagar counters are at street level and may be easier.",
+      "The office also buys old silver jewellery, ornaments and utensils, and handles pledged gold once the loan is settled with the lender.",
     ],
     directions: [
       "Landmark: 6-3-709, 1st floor, Punjagutta Officers Colony.",

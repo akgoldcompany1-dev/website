@@ -87,30 +87,66 @@ const postalAddress = (branch: Branch) => ({
   addressCountry: site.addressCountry,
 });
 
+/**
+ * What the business is and does. Kept in one place so the Organization and
+ * every LocalBusiness branch describe the same entity: a gold and silver
+ * BUYER. Schema.org has no dedicated "gold buyer" type, so the honest fit is
+ * Organization / LocalBusiness plus makesOffer and knowsAbout. JewelryStore is
+ * deliberately NOT used: it describes a shop that sells jewellery.
+ */
+const KNOWS_ABOUT = [
+  "Gold buying",
+  "Old gold jewellery",
+  "Used gold ornaments",
+  "Broken gold jewellery",
+  "Gold coins",
+  "Silver buying",
+  "Old silver jewellery",
+  "Silver ornaments and articles",
+  "Doorstep gold and silver buying",
+];
+
+const OFFERS = [
+  { "@type": "Offer", itemOffered: { "@type": "Service", name: "Old and used gold jewellery buying" } },
+  { "@type": "Offer", itemOffered: { "@type": "Service", name: "Broken gold jewellery buying" } },
+  { "@type": "Offer", itemOffered: { "@type": "Service", name: "Gold coin buying" } },
+  { "@type": "Offer", itemOffered: { "@type": "Service", name: "Pledged gold release and purchase" } },
+  { "@type": "Offer", itemOffered: { "@type": "Service", name: "Old silver jewellery, ornaments and article buying" } },
+  { "@type": "Offer", itemOffered: { "@type": "Service", name: "Doorstep gold buying" } },
+  { "@type": "Offer", itemOffered: { "@type": "Service", name: "Doorstep silver buying" } },
+];
+
 /** Organization node shared by every page. */
 export function organizationNode(): JsonLd {
   return {
-    "@type": "JewelryStore",
+    "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
     name: site.name,
-    alternateName: "AK Gold Buyers",
+    alternateName: ["AK Gold", "AK Gold Buyers", "AK Gold Company Hyderabad"],
     url: `${SITE_URL}/`,
     telephone: site.phoneE164,
     email: site.email,
     image: `${SITE_URL}${OG_IMAGE}`,
     logo: `${SITE_URL}/brand/ak-gold-lockup.png`,
-    priceRange: "₹₹",
     currenciesAccepted: "INR",
     paymentAccepted: "Cash, UPI, Bank transfer",
     description:
-      "Gold buyers in Hyderabad. AK Gold Company buys old, unused and broken gold jewellery, coins and ornaments, and helps customers release pledged gold.",
+      "AK Gold Company is a gold and silver buying company in Hyderabad, Telangana. It buys old, used and broken gold jewellery, gold coins, old silver jewellery, silver ornaments and eligible silver articles from customers at five branches and by doorstep service. It is a buying business, not a jewellery retailer or a lender.",
     address: postalAddress(branches[0]),
     areaServed: [
       { "@type": "City", name: "Hyderabad" },
       { "@type": "AdministrativeArea", name: "Telangana" },
     ],
-    department: branches.map((branch) => ({
-      "@type": "JewelryStore",
+    knowsAbout: KNOWS_ABOUT,
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: site.phoneE164,
+      contactType: "customer service",
+      areaServed: "IN",
+      availableLanguage: ["en", "te", "hi"],
+    },
+    subOrganization: branches.map((branch) => ({
+      "@type": "LocalBusiness",
       "@id": `${SITE_URL}/locations/${branch.slug}#store`,
       name: branch.fullName,
       url: `${SITE_URL}/locations/${branch.slug}`,
@@ -118,12 +154,7 @@ export function organizationNode(): JsonLd {
       address: postalAddress(branch),
       areaServed: branch.areas.map((area) => ({ "@type": "Place", name: area })),
     })),
-    makesOffer: [
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Old gold buying" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Broken gold buying" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Gold jewellery and coin purchase" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Pledged gold release and purchase" } },
-    ],
+    makesOffer: OFFERS,
   };
 }
 
@@ -137,7 +168,7 @@ export function websiteNode(): JsonLd {
     name: site.name,
     alternateName: ["AK Gold", "AK Gold Buyers", "AK Gold Company Hyderabad"],
     description:
-      "AK Gold Company buys old, broken and pledged gold at five branches in Hyderabad, with free purity testing and same-day payment.",
+      "AK Gold Company buys old, broken and pledged gold and old silver at five branches in Hyderabad, with free purity testing and same-day payment.",
     publisher: { "@id": `${SITE_URL}/#organization` },
     inLanguage: "en-IN",
   };
@@ -218,26 +249,23 @@ export function serviceNode({
 
 export function branchNode(branch: Branch): JsonLd {
   return {
-    "@type": "JewelryStore",
+    "@type": "LocalBusiness",
     "@id": `${SITE_URL}/locations/${branch.slug}#store`,
     name: branch.fullName,
+    description: branch.summary,
     url: `${SITE_URL}/locations/${branch.slug}`,
     telephone: branch.phoneHref.replace("tel:", ""),
     parentOrganization: { "@id": `${SITE_URL}/#organization` },
     address: postalAddress(branch),
     // Google Maps link for this exact address — no coordinates are stored, so
-    // nothing here is guessed.
+    // nothing here is guessed. Opening hours are also not published because
+    // they are confirmed by phone only.
     hasMap: branch.search,
-    priceRange: "₹₹",
     currenciesAccepted: "INR",
     paymentAccepted: "Cash, UPI, Bank transfer",
+    knowsAbout: KNOWS_ABOUT,
     areaServed: branch.areas.map((area) => ({ "@type": "Place", name: area })),
-    makesOffer: [
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Old gold buying" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Broken gold buying" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Gold coin and jewellery purchase" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Pledged gold release and purchase" } },
-    ],
+    makesOffer: OFFERS,
   };
 }
 

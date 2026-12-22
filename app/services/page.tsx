@@ -133,7 +133,45 @@ export default function ServicesPage() {
         </p>
       </Section>
 
-      <Section eyebrow="Where" title="Five branches across Hyderabad">
+      <Section eyebrow="Doorstep" title="Cannot travel to a branch?">
+        <p className="max-w-3xl text-[0.93rem] leading-[1.9] text-ash">
+          AK Gold Company can arrange a doorstep valuation for gold or silver you
+          want to sell. Request a visit by phone or WhatsApp with the items, your
+          area and pincode. The branch confirms coverage, a time and any visit
+          charge before the visit, and the valuation happens in front of you at
+          your home.
+        </p>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          {[
+            {
+              href: "/doorstep-gold-buying-hyderabad",
+              label: "Doorstep Gold Buying in Hyderabad",
+              copy: "Old, broken and coin gold valued at home.",
+            },
+            {
+              href: "/doorstep-silver-buying-hyderabad",
+              label: "Doorstep Silver Buying in Hyderabad",
+              copy: "Old silver jewellery, articles and utensils valued at home.",
+            },
+          ].map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="glass glass-gold group flex h-full flex-col rounded-[1.3rem] p-5 transition-all duration-500 hover:border-gold/45"
+              >
+                <span className="text-[0.92rem] text-bone transition-colors group-hover:text-gold-bright">
+                  {item.label}
+                </span>
+                <span className="mt-1.5 flex-1 text-[0.82rem] leading-[1.7] text-ash">
+                  {item.copy}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section tone="soft" eyebrow="Where" title="Five branches across Hyderabad">
         <BranchCards compact />
       </Section>
 

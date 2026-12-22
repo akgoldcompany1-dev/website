@@ -22,15 +22,17 @@ import { servicePages } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Gold Buyers in Hyderabad | Sell Gold for Instant Cash | AK Gold",
   description:
-    "Sell gold in Hyderabad with free purity testing and a price based on today's market rate. Five branches across Hyderabad. Cash or bank transfer the same day.",
+    "Sell gold or silver in Hyderabad with free purity testing and a price based on today's market rate. Five branches and doorstep service. Cash or bank transfer the same day.",
   path: "/",
   keywords: [
     "gold buyers in hyderabad",
-    "best gold buyers in hyderabad",
+    "silver buyers in hyderabad",
     "sell gold in hyderabad",
     "old gold buyers in hyderabad",
+    "old silver buyers in hyderabad",
     "broken gold buyers hyderabad",
     "gold buyers near me",
+    "doorstep gold buying hyderabad",
   ],
 });
 

@@ -250,7 +250,7 @@ export function Nav() {
                   Get Your Gold Valued
                 </Link>
                 <p className="text-[0.6rem] uppercase tracking-[0.28em] text-ash">
-                  Gold Buyers · Hyderabad
+                  Gold & Silver Buyers · Hyderabad
                 </p>
               </div>
             </div>

@@ -1,8 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { BilingualHeading } from "@/components/site/BilingualHeading";
 import { site } from "@/lib/site";
+
+// Next.js adds the single <meta name="robots" content="noindex"> tag to 404
+// responses (follow is the default when it is not stated). Do not add another
+// robots tag here: the page must carry exactly one directive.
+export const metadata: Metadata = {
+  title: "Page not found | AK Gold Company",
+  description:
+    "The page you requested could not be found. Use the links to find gold and silver buying information in Hyderabad.",
+};
 
 export default function NotFound() {
   return (

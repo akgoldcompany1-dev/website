@@ -1,0 +1,217 @@
+AK GOLD COMPANY — GOOGLE SEARCH CONSOLE SUBMISSION LIST
+Prepared: 22 December 2026
+Canonical host: https://akgoldcompany.com
+Sitemap to submit: https://akgoldcompany.com/sitemap.xml
+Source: local production build checked on 22 December 2026 (28 URLs). Live domain also crawled on 22 December 2026 (older build, 24 URLs).
+
+===============================================================
+BEFORE YOU SUBMIT — READ THIS
+===============================================================
+1. No URL is confirmed indexed. The Google Search Console property is NOT verified yet
+   (verification tag is still a placeholder in app/layout.tsx).
+2. The live domain currently runs an OLDER build:
+   - live sitemap has 24 URLs, not 28;
+   - 4 pages return 404 on live: /silver-buyers-in-hyderabad,
+     /doorstep-gold-buying-hyderabad, /doorstep-silver-buying-hyderabad, /privacy;
+   - live schema still uses JewelryStore instead of Organization + LocalBusiness;
+   - live 404 page still has two conflicting robots tags;
+   - live /branches/* and /doorstep-*-buying redirects are missing.
+   Deploy the current build and re-run LIVE_URL_VALIDATION.csv BEFORE using this list.
+3. Do not call a URL "indexed" until Google Search Console URL Inspection or the
+   Page indexing report shows it. Requesting indexing is not a guarantee.
+4. Request indexing only for URLs that are new or not yet indexed. GSC limits daily requests.
+5. Submit the SITEMAP once (Indexing > Sitemaps). Then inspect the URLs below.
+
+===============================================================
+CATEGORY 1 — READY FOR SUBMISSION
+(After the current build is live and the GSC property is verified.)
+Count: 20 URLs
+===============================================================
+[High priority]
+https://akgoldcompany.com/
+  Note: Homepage. Live now serves an older build; redeploy first.
+
+https://akgoldcompany.com/sell-gold-hyderabad
+  Note: Main gold buying page.
+
+https://akgoldcompany.com/gold-buyers-in-hyderabad
+  Note: Comparison guide. Watch overlap with homepage in GSC.
+
+https://akgoldcompany.com/old-gold-buyers-hyderabad
+  Note: Old gold buying page.
+
+https://akgoldcompany.com/broken-gold-buyers-hyderabad
+  Note: Broken gold buying page.
+
+https://akgoldcompany.com/silver-buyers-in-hyderabad
+  Note: Currently 404 on live; ready only after redeploy.
+
+https://akgoldcompany.com/locations
+  Note: Hub for all 5 verified branches.
+
+[Medium priority]
+https://akgoldcompany.com/services
+  Note: Services hub.
+
+https://akgoldcompany.com/gold-jewellery-buyers-hyderabad
+  Note: Gold jewellery, coins and ornaments.
+
+https://akgoldcompany.com/release-pledged-gold-hyderabad
+  Note: Pledged gold page. Business is a buyer, not a lender.
+
+https://akgoldcompany.com/faq
+  Note: 35 Q&As covering gold and silver.
+
+https://akgoldcompany.com/about
+  Note: Entity and trust page.
+
+https://akgoldcompany.com/contact
+  Note: Contact page. Keep phone/WhatsApp consistent after owner confirms numbers.
+
+[Low priority]
+https://akgoldcompany.com/blog
+  Note: Guides hub.
+
+https://akgoldcompany.com/privacy
+  Note: Currently 404 on live; ready only after redeploy.
+
+[Blog articles — medium priority]
+https://akgoldcompany.com/blog/selling-gold-without-bill-hyderabad
+https://akgoldcompany.com/blog/why-gold-buyers-deduct-making-charges
+https://akgoldcompany.com/blog/how-much-for-10-grams-of-gold-hyderabad
+https://akgoldcompany.com/blog/old-gold-vs-broken-gold-price-per-gram
+https://akgoldcompany.com/blog/selling-gold-documents-cash-limits-hyderabad
+  Note: Article + FAQPage schema. Dates are valid.
+
+===============================================================
+CATEGORY 2 — REQUIRING CONTENT IMPROVEMENT
+(Keep indexable and in the sitemap; hold submission until fixed or approved.)
+Count: 1 URL
+===============================================================
+https://akgoldcompany.com/gold-rate-today-hyderabad
+  Current issue:
+  - The page explains how the gold rate is set and asks readers to call. It does not
+    print a live price. No verified, regularly updated data source is available.
+  - Current title promises "Gold Rate in Hyderabad Today — 22K & 24K per Gram".
+  - Proposed title:
+    "Gold Rate in Hyderabad: How It Is Set and Checked | AK Gold" (59 chars)
+  - Proposed meta description:
+    "Gold rates in Hyderabad change every working day. See how 22K, 24K and 18K
+     rates are set, why buy-back rates differ, and call or WhatsApp for today's rate."
+    (155 chars)
+  - Optional copy fixes: eyebrow "Live rate" -> "Rate guide"; hero note
+    "Updated at the counter daily" -> "Call or WhatsApp for today's rate"; intro
+    "we publish the rate" -> "we confirm the rate".
+  - These changes are PROPOSED, not applied. Owner approval is needed.
+  Alternative: owner supplies a verified daily rate source and update process.
+  Do not invent prices or claim real-time updates.
+
+===============================================================
+CATEGORY 3 — REQUIRING OWNER VERIFICATION
+(Pages are indexable and in the local sitemap. Send inspection only after the
+owner confirms the listed facts, or after the owner accepts current cautious copy.)
+Count: 7 URLs
+===============================================================
+[Branch pages — 5]
+https://akgoldcompany.com/locations/kukatpally
+https://akgoldcompany.com/locations/chanda-nagar
+https://akgoldcompany.com/locations/chinthal
+https://akgoldcompany.com/locations/beeramguda
+https://akgoldcompany.com/locations/punjagutta
+  Needs owner confirmation:
+  - official phone number (conflict: +91 63008 69381 vs +91 95816 32666);
+  - opening hours per branch;
+  - latitude/longitude and exact entrance;
+  - genuine branch photographs;
+  - Google Business Profile NAP match.
+  Also: the live branch pages still have older titles and no LocalBusiness schema.
+  Redeploy first.
+
+[Doorstep pages — 2]
+https://akgoldcompany.com/doorstep-gold-buying-hyderabad
+https://akgoldcompany.com/doorstep-silver-buying-hyderabad
+  Needs owner confirmation:
+  - coverage areas / pin codes and distance limits;
+  - visit charge and whether it is adjusted in the sale;
+  - minimum quantity/value;
+  - payment method and timing at the doorstep;
+  - official WhatsApp number and who monitors it;
+  - safety/ID process.
+  Both pages are currently 404 on live; ready only after redeploy.
+  Cautious wording stays until the owner confirms.
+
+===============================================================
+CATEGORY 4 — MUST NOT BE SUBMITTED
+===============================================================
+[Redirect aliases — 308 on current build; not sitemap pages]
+https://akgoldcompany.com/branches                          -> /locations
+https://akgoldcompany.com/branches/kukatpally               -> /locations/kukatpally
+https://akgoldcompany.com/branches/chanda-nagar             -> /locations/chanda-nagar
+https://akgoldcompany.com/branches/chinthal                 -> /locations/chinthal
+https://akgoldcompany.com/branches/beeramguda               -> /locations/beeramguda
+https://akgoldcompany.com/branches/punjagutta               -> /locations/punjagutta
+https://akgoldcompany.com/services-original                 -> /services
+https://akgoldcompany.com/service                           -> /services
+https://akgoldcompany.com/contact-us                        -> /contact
+https://akgoldcompany.com/blogs                             -> /blog
+https://akgoldcompany.com/blogs/:slug                       -> /blog
+https://akgoldcompany.com/blog/:year/:slug                  -> /blog
+https://akgoldcompany.com/home                              -> /
+https://akgoldcompany.com/index.php                         -> /
+https://akgoldcompany.com/sell-gold                         -> /sell-gold-hyderabad
+https://akgoldcompany.com/doorstep-gold-buying              -> /doorstep-gold-buying-hyderabad
+https://akgoldcompany.com/doorstep-silver-buying            -> /doorstep-silver-buying-hyderabad
+https://akgoldcompany.com/old-gold                          -> /old-gold-buyers-hyderabad
+https://akgoldcompany.com/gold-rate                         -> /gold-rate-today-hyderabad
+
+[410 Gone — removed off-topic posts from old WordPress site]
+https://akgoldcompany.com/2024-diversity-equity-and-inclusion-report
+https://akgoldcompany.com/salesforce-integration-generates-hn-success-in-healthcare
+  Note: Keep 410 with X-Robots-Tag: noindex. Never submit or redirect to a gold page.
+
+[404 / nonexistent — do not create, link or submit]
+https://akgoldcompany.com/branches/manikonda
+  Note: Manikonda is NOT verified. Current local build returns 404 directly.
+https://akgoldcompany.com/locations/manikonda
+  Note: No verified Manikonda branch page. Keep out of sitemap.
+https://akgoldcompany.com/404-does-not-exist-akgold-test
+  Note: Test URL only.
+https://akgoldcompany.com/sitemap-index.xml
+  Note: No sitemap index is used. Only /sitemap.xml exists.
+
+[API routes — never submit]
+https://akgoldcompany.com/api/agentmail/send
+https://akgoldcompany.com/api/agentmail/inbox
+https://akgoldcompany.com/api/agentmail/webhook
+  Note: Disallowed in local robots.txt. GET returns 405.
+
+[Utility files — not search landing pages; do not submit for indexing]
+https://akgoldcompany.com/robots.txt
+  Note: Keep accessible; not a page to index.
+https://akgoldcompany.com/sitemap.xml
+  Note: SUBMIT THIS IN SEARCH CONSOLE > SITEMAPS, not in URL Inspection.
+https://akgoldcompany.com/llms.txt
+https://akgoldcompany.com/llms-full.txt
+  Note: AI reference files. Not in sitemap. Do not submit for indexing.
+
+[Other variants]
+- Any URL with tracking parameters such as ?utm_source=..., ?fbclid=...
+- http:// and www. variants (they redirect to https://akgoldcompany.com)
+- A URL with a trailing slash added by hand, when the canonical has none
+  (homepage canonical is https://akgoldcompany.com without a trailing slash).
+
+===============================================================
+SUBMISSION ORDER AND RECORDING
+===============================================================
+1. Verify the GSC property (Domain property by DNS TXT is preferred; or HTML tag).
+2. Submit https://akgoldcompany.com/sitemap.xml. Confirm discovered URLs = 28.
+3. Inspect Category 1 URLs. Check: HTTP 200, "URL is available to Google", crawling
+   allowed, indexing allowed, user-declared canonical = page URL, schema detected.
+4. Click "Request indexing" only for pages not already indexed.
+5. After owner answers, inspect Category 3 URLs. After title/description approval,
+   inspect the Category 2 URL.
+6. Record every result in GOOGLE_SEARCH_CONSOLE_CHECKLIST.md (status log).
+7. Do not submit any Category 4 URL.
+8. Review Indexing > Pages and Performance weekly for the first month, then monthly.
+
+Confirmed indexing status is unknown until Search Console reports it.

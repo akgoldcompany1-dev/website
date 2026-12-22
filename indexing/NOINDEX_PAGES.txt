@@ -1,0 +1,99 @@
+AK GOLD COMPANY — PAGES THAT SHOULD NOT BE INDEXED (OR ARE NOT SEARCH PAGES)
+Generated: 22 December 2026
+Canonical host: https://akgoldcompany.com
+Source: production build crawled on 127.0.0.1:3000, 22 December 2026.
+
+CURRENT STATE (VERIFIED ON THE BUILD)
+- HTML content pages with a noindex meta directive: 0.
+- Recommended noindex for any existing content page: 0. Every one of the 28 content pages
+  is a genuine, unique landing page and should stay indexable.
+- robots.txt allows crawling of all public URLs and disallows only /api/.
+- X-Robots-Tag: noindex is sent only on the two 410 Gone URLs (from middleware.ts).
+
+1. API ROUTES — keep out of the index
+   Path pattern: /api/*
+   Example routes in the codebase: /api/agentmail/send, /api/agentmail/inbox, /api/agentmail/webhook
+   Crawl result: GET /api/agentmail/send -> 405 Method Not Allowed
+   Current handling: robots.txt Disallow: /api/ for "*" and for all named AI agents.
+   Action: keep blocked. Never add to sitemap. No meta noindex needed.
+   Note: robots.txt blocks crawling, not indexing of linked URLs. These routes are not linked
+   from any page, so they are not discovered. Do not link to them from public pages.
+
+2. 404 / NOT FOUND URLs — not indexable
+   Tested: /404-does-not-exist-akgold-test -> HTTP 404 (expected)
+   Tested: /sitemap-index.xml -> HTTP 404 (no sitemap index is used)
+   Tested: /locations/manikonda -> HTTP 404 (no verified Manikonda branch exists)
+   Current handling (second audit, local build): HTTP 404 status; title 'Page not found | AK Gold
+   Company'; exactly one <meta name="robots" content="noindex"> tag (follow is the default); no
+   canonical, no Open Graph and no X-Robots-Tag. R1 is fixed in the source. The live domain still
+   shows the old conflict until the current build is redeployed.
+
+3. 410 GONE — legacy off-topic blog posts from the old WordPress site
+   /2024-diversity-equity-and-inclusion-report
+   /salesforce-integration-generates-hn-success-in-healthcare
+   Crawl result: HTTP 410, header X-Robots-Tag: noindex, plain-text body.
+   Current handling: middleware.ts returns 410. Action: keep 410. Do not redirect, submit
+   or index. Do not add to sitemap.
+
+4. 308 REDIRECTS — legacy or alias URLs (not indexable pages; 14 URL patterns)
+   /branches                              -> /locations
+   /branches/kukatpally                   -> /locations/kukatpally
+   /branches/chanda-nagar                 -> /locations/chanda-nagar
+   /branches/chinthal                     -> /locations/chinthal
+   /branches/beeramguda                   -> /locations/beeramguda
+   /branches/punjagutta                   -> /locations/punjagutta
+   (Only the five verified branches redirect. /branches/manikonda returns 404 directly.)
+   /services-original  (and subpaths)     -> /services
+   /service                               -> /services
+   /contact-us                            -> /contact
+   /blogs                                 -> /blog
+   /blogs/:slug                           -> /blog
+   /blog/:year(4 digits)/:slug            -> /blog
+   /home                                  -> /
+   /index.php                             -> /
+   /sell-gold                             -> /sell-gold-hyderabad
+   /doorstep-gold-buying                  -> /doorstep-gold-buying-hyderabad
+   /doorstep-silver-buying                -> /doorstep-silver-buying-hyderabad
+   /old-gold                              -> /old-gold-buyers-hyderabad
+   /gold-rate                             -> /gold-rate-today-hyderabad
+   Crawl result (second audit, local build): every verified-branch redirect is one hop (308) to a 200 page.
+   /branches/manikonda returns 404 directly (it does not redirect to a missing page).
+   Action: keep 308s (permanent). Not in sitemap. Do not request indexing. Do not add canonical tags to redirects.
+
+5. PUBLIC UTILITY FILES — allowed to crawl, NOT search landing pages
+   /robots.txt      (200, text/plain)  -> keep public, not in sitemap
+   /sitemap.xml     (200, XML)         -> submit in Search Console, not in sitemap
+   /llms.txt        (200, text/plain)  -> for AI systems by design; not in sitemap
+   /llms-full.txt   (200, text/plain)  -> for AI systems by design; not in sitemap
+   These files are not HTML pages and should not be given noindex or added to the sitemap.
+
+6. PAGE TYPES THAT DO NOT EXIST IN THIS PROJECT (verified: none found)
+   - Admin pages or admin login: none.
+   - Customer login or account pages: none.
+   - Internal site search results: none.
+   - Thank-you or confirmation pages: none. Forms send the user to WhatsApp; no separate URL is created.
+   - Private customer pages: none.
+   - Staging or test pages: none in the app routes.
+   - URL parameter variants: none used for content; ignore query strings in indexing decisions.
+   If any of these are added later, give them meta robots noindex (and noindex header where appropriate)
+   and keep them out of the sitemap.
+
+7. APPLIED IN SECOND AUDIT — 404 FIX (R1)
+   Changes:
+   a) app/layout.tsx: removed homepage-level robots, canonical, title, description, keywords,
+      Open Graph and Twitter metadata. Every content page sets its own through pageMetadata().
+   b) app/not-found.tsx: added metadata title "Page not found | AK Gold Company" and a short
+      description. No custom robots tag is added, because Next.js already adds one noindex tag.
+   c) next.config.ts: replaced the /branches/:slug wildcard with explicit redirects for the five
+      verified branches; /branches/manikonda now returns 404 directly.
+   Verified on the local production build:
+   - /locations/manikonda and /404-does-not-exist-akgold-test: HTTP 404, one noindex tag,
+     follow default, title "Page not found | AK Gold Company", no canonical or Open Graph.
+   - All 28 valid pages: still 200 with one index, follow, max-image-preview:large tag.
+   - Live domain: still runs the older build until redeployed.
+
+8. MISSING PAGE TO REVIEW (do not create yet)
+   Manikonda branch page: NOT CREATED. No verified address, phone, hours or photos were supplied.
+   Rule: do not publish a branch page until a real branch is verified. /branches/manikonda and
+   /locations/manikonda return 404. Neither is in the sitemap. This is correct while no verified
+   branch exists.

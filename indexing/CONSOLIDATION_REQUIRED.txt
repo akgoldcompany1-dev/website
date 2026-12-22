@@ -1,0 +1,88 @@
+AK GOLD COMPANY — CONSOLIDATION REQUIRED
+Generated: 22 December 2026
+Source: production build crawled on 127.0.0.1:3000 (28 sitemap URLs + 26 extra paths checked).
+
+VERDICT
+- Mandatory merges: 0.
+- Duplicate content pages found: 0. All 28 canonical URLs return 200 with a unique title,
+  unique meta description, exactly one H1, a self-referencing canonical and a different body text.
+- No two pages declare the same canonical URL. No two sitemap URLs point to the same page.
+- Sitemap contains no redirected, noindex, duplicate or broken URLs (28 of 28 are canonical 200 pages).
+
+A. OVERLAPPING PAGES TO WATCH (NO MERGE NOW)
+1. Homepage "/" and "/gold-buyers-in-hyderabad"
+   Overlap: both target the head term "gold buyers in hyderabad".
+   Different intent: homepage is brand + conversion; the guide is a 2,856-word comparison page
+   ("how to compare gold buyers").
+   Action: keep both indexed. After 30-60 days in Google Search Console > Performance, filter by
+   query "gold buyers in hyderabad" and compare clicks/impressions by page. If the two pages
+   alternate in position for the same query, keep the better performer for the transactional
+   term and adjust the other page's title/H1 (for example, make the guide clearly a comparison:
+   "How to Compare Gold Buyers in Hyderabad"). Do not merge them.
+
+2. Gold selling cluster: "/sell-gold-hyderabad", "/old-gold-buyers-hyderabad",
+   "/broken-gold-buyers-hyderabad", "/gold-jewellery-buyers-hyderabad"
+   Overlap: the same broad topic (selling gold in Hyderabad), with distinct angles: process,
+   old gold, broken gold, jewellery/coins.
+   Action: keep separate. Watch GSC queries per page. Differentiate titles further if two pages
+   start ranking for the same query. No consolidation is needed today.
+
+3. Doorstep pages and branch/sell pages:
+   "/doorstep-gold-buying-hyderabad" vs "/sell-gold-hyderabad", and
+   "/doorstep-silver-buying-hyderabad" vs "/silver-buyers-in-hyderabad"
+   Overlap: same metal, different service channel (home visit vs branch visit).
+   Action: keep separate. Internal links between them already exist.
+
+B. MISSING PAGES FROM THE BRIEF — CONSOLIDATED BY DESIGN OR BLOCKED BY MISSING DATA
+1. "Old silver buying page" (brief item) and "Old silver buyers in Hyderabad" (keyword):
+   NOT a separate URL. Old silver is covered on "/silver-buyers-in-hyderabad" (2,319 words,
+   10 FAQs, includes old and broken silver jewellery, silver articles, coins and utensils).
+   Why: a separate old-silver page would repeat the same content and compete with the main
+   silver page. Keep one silver page. Only consider a separate page if the owner supplies
+   genuinely unique content and Search Console shows separate demand.
+
+2. "Verified Manikonda branch page": NOT CREATED. No verified address or branch details exist.
+   Second audit: the /branches/:slug wildcard was replaced with explicit redirects for the five
+   verified branches only. /branches/manikonda now returns 404 directly (no redirect to a missing
+   page). /locations/manikonda returns 404. Neither is in the sitemap.
+   Why: the brief forbids fake or unverified branch pages.
+   Action: collect verified address, phone, hours, coordinates and real photos first. Then add
+   one page at /locations/manikonda with unique copy, LocalBusiness schema, FAQPage and an entry
+   in the sitemap. Do not create a Manikonda page before that.
+   Do not add a doorway-style "Manikonda" page to /locations or a duplicate landing page.
+
+3. "Chintal" spelling:
+   The brief spells the locality "Chintal"; the verified branch page uses "Chinthal"
+   (Dee Nagar, Chinthal, Quthbullapur, 500054). Both spellings are used locally.
+   Action: no new page. The Chinthal page lists "gold buyers in chintal" as a secondary keyword.
+   If Search Console shows many "chintal" queries ranking poorly, add one natural sentence in the
+   page intro that mentions the alternative spelling. Do not create /chintal or a duplicate URL.
+
+C. LEGACY ALIASES ALREADY CONSOLIDATED BY 308 REDIRECTS (VERIFIED, ONE HOP)
+   /branches                              -> /locations                              (308 -> 200)
+   /branches/kukatpally                   -> /locations/kukatpally                   (308 -> 200)
+   /branches/chanda-nagar                 -> /locations/chanda-nagar                 (308 -> 200)
+   /branches/chinthal                     -> /locations/chinthal                     (308 -> 200)
+   /branches/beeramguda                   -> /locations/beeramguda                   (308 -> 200)
+   /branches/punjagutta                   -> /locations/punjagutta                   (308 -> 200)
+   /branches/manikonda                    -> 404 directly (not verified; no redirect)   (404)
+   /services-original                     -> /services                               (308 -> 200)
+   /service                               -> /services                               (308 -> 200)
+   /contact-us                            -> /contact                                (308 -> 200)
+   /blogs                                 -> /blog                                   (308 -> 200)
+   /blogs/:slug                           -> /blog                                   (308 -> 200)
+   /blog/:year/:slug                      -> /blog                                   (308 -> 200)
+   /home, /index.php                      -> /                                       (308 -> 200)
+   /sell-gold                             -> /sell-gold-hyderabad                    (308 -> 200)
+   /doorstep-gold-buying                  -> /doorstep-gold-buying-hyderabad         (308 -> 200)
+   /doorstep-silver-buying                -> /doorstep-silver-buying-hyderabad       (308 -> 200)
+   /old-gold                              -> /old-gold-buyers-hyderabad              (308 -> 200)
+   /gold-rate                             -> /gold-rate-today-hyderabad              (308 -> 200)
+   These aliases are not in the sitemap. No further action.
+
+D. CHECKLIST BEFORE ANY FUTURE CONSOLIDATION
+   [ ] Confirm the overlap in Search Console (same query returning two of our URLs).
+   [ ] Keep the page with better clicks, links and conversion value.
+   [ ] 308-redirect the weaker URL to the stronger one; remove it from the sitemap.
+   [ ] Update internal links to the final URL.
+   [ ] Never merge valuable service or branch pages without data.

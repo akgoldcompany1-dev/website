@@ -14,7 +14,7 @@ const crumbs = [
 export const metadata: Metadata = pageMetadata({
   title: "About AK Gold Company | Gold Buyers in Hyderabad",
   description:
-    "AK Gold Company buys old, broken and pledged gold across five Hyderabad branches, with the weight, purity and price shown before you decide.",
+    "AK Gold Company is a gold and silver buying company in Hyderabad with five branches and doorstep service. Old, broken and pledged gold and old silver bought with the price shown before you decide.",
   path: "/about",
   keywords: ["gold buyers hyderabad", "about ak gold company"],
 });
@@ -26,8 +26,8 @@ export default function AboutPage() {
         eyebrow="About · Hyderabad"
         h1="About AK Gold Company"
         intro={[
-          "AK Gold Company is a gold buying business in Hyderabad with five counters: Kukatpally, Chanda Nagar, Chinthal, Beeramguda and Punjagutta. We buy old, unused and broken gold jewellery, coins and ornaments, and we help customers settle a gold loan so the pledged jewellery can be sold.",
-          "We are not a lender, a pawnbroker or a financial adviser. We buy gold, and we do it with the weighing, the purity test and the per-gram rate visible to the person selling.",
+          "AK Gold Company is a gold and silver buying company in Hyderabad with five counters: Kukatpally, Chanda Nagar, Chinthal, Beeramguda and Punjagutta, plus a doorstep service. We buy old, unused and broken gold jewellery, coins and ornaments, old silver jewellery, ornaments and eligible silver articles. We also help customers settle a gold loan so the pledged jewellery can be sold.",
+          "We are not a jewellery showroom, a lender, a pawnbroker or a financial adviser. We buy gold and silver from customers, and we do it with the weighing, the purity test and the per-gram rate visible to the person selling.",
         ]}
         crumbs={crumbs}
         note="Five branches · Walk-ins welcome"
