@@ -7,15 +7,15 @@ import { BilingualHeading } from "@/components/site/BilingualHeading";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line-soft bg-ink pt-20">
+    <footer className="relative overflow-hidden border-t border-line-soft bg-ink pt-40">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--line-strong),transparent)]" />
       <div className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(216,178,100,0.08),transparent_70%)] blur-2xl" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-12 pb-16 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="grid gap-24 pb-32 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-3">
-            <Logo variant="full" className="h-36" />
-            <p className="mt-6 max-w-sm text-[0.95rem] leading-[1.8] text-ash">
+            <Logo variant="full" className="h-72" />
+            <p className="mt-6 max-w-2xl text-[1.9rem] leading-[1.8] text-ash">
               Gold and silver buyers in Hyderabad. We buy old, broken and
               pledged gold and old silver at five branches and by doorstep
               service, with the weight, purity and price shown to you before
@@ -26,9 +26,9 @@ export function Footer() {
                 href={site.phoneHref}
                 data-track="call"
                 data-cursor="link"
-                className="inline-flex items-center gap-2.5 text-[0.9rem] text-bone/80 tabular-nums transition-colors hover:text-gold-bright"
+                className="inline-flex items-center gap-2.5 text-[1.8rem] text-bone/80 tabular-nums transition-colors hover:text-gold-bright"
               >
-                <Phone className="h-4 w-4 text-gold-bright" strokeWidth={1.5} aria-hidden="true" />
+                <Phone className="h-8 w-8 text-gold-bright" strokeWidth={1.5} aria-hidden="true" />
                 {site.phoneDisplay}
               </a>
               <a
@@ -37,17 +37,17 @@ export function Footer() {
                 rel="noopener noreferrer"
                 data-track="whatsapp"
                 data-cursor="link"
-                className="inline-flex items-center gap-2.5 text-[0.9rem] text-bone/75 transition-colors hover:text-gold-bright"
+                className="inline-flex items-center gap-2.5 text-[1.8rem] text-bone/75 transition-colors hover:text-gold-bright"
               >
-                <WhatsAppIcon className="h-4 w-4 text-gold-bright" />
+                <WhatsAppIcon className="h-8 w-8 text-gold-bright" />
                 WhatsApp us
               </a>
               <a
                 href={`mailto:${site.email}`}
                 data-cursor="link"
-                className="inline-flex items-center gap-2.5 text-[0.9rem] break-all text-bone/75 transition-colors hover:text-gold-bright"
+                className="inline-flex items-center gap-2.5 text-[1.8rem] break-all text-bone/75 transition-colors hover:text-gold-bright"
               >
-                <Mail className="h-4 w-4 shrink-0 text-gold-bright" strokeWidth={1.5} aria-hidden="true" />
+                <Mail className="h-8 w-8 shrink-0 text-gold-bright" strokeWidth={1.5} aria-hidden="true" />
                 {site.email}
               </a>
             </div>
@@ -56,17 +56,17 @@ export function Footer() {
           <div className="lg:col-span-2">
             <BilingualHeading
               as="h2"
-              className="text-[0.68rem] uppercase tracking-[0.28em] text-gold-bright"
+              className="text-[1.36rem] uppercase tracking-[0.28em] text-gold-bright"
             >
               Explore
             </BilingualHeading>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-12 space-y-6">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     data-cursor="link"
-                    className="text-[0.92rem] text-ash transition-colors hover:text-bone"
+                    className="text-[1.84rem] text-ash transition-colors hover:text-bone"
                   >
                     {link.label}
                   </Link>
@@ -76,7 +76,7 @@ export function Footer() {
                 <Link
                   href="/blog"
                   data-cursor="link"
-                  className="text-[0.92rem] text-ash transition-colors hover:text-bone"
+                  className="text-[1.84rem] text-ash transition-colors hover:text-bone"
                 >
                   Gold selling guides
                 </Link>
@@ -85,7 +85,7 @@ export function Footer() {
                 <Link
                   href="/gold-buyers-in-hyderabad"
                   data-cursor="link"
-                  className="text-[0.92rem] text-ash transition-colors hover:text-bone"
+                  className="text-[1.84rem] text-ash transition-colors hover:text-bone"
                 >
                   Compare gold buyers in Hyderabad
                 </Link>
@@ -96,17 +96,17 @@ export function Footer() {
           <div className="lg:col-span-4">
             <BilingualHeading
               as="h2"
-              className="text-[0.68rem] uppercase tracking-[0.28em] text-gold-bright"
+              className="text-[1.36rem] uppercase tracking-[0.28em] text-gold-bright"
             >
               What we buy
             </BilingualHeading>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-12 space-y-6">
               {servicePages.map((service) => (
                 <li key={service.href}>
                   <Link
                     href={service.href}
                     data-cursor="link"
-                    className="text-[0.92rem] text-ash transition-colors hover:text-bone"
+                    className="text-[1.84rem] text-ash transition-colors hover:text-bone"
                   >
                     {service.label}
                   </Link>
@@ -118,23 +118,23 @@ export function Footer() {
           <div className="lg:col-span-3">
             <BilingualHeading
               as="h2"
-              className="text-[0.68rem] uppercase tracking-[0.28em] text-gold-bright"
+              className="text-[1.36rem] uppercase tracking-[0.28em] text-gold-bright"
             >
               Branches
             </BilingualHeading>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-12 space-y-6">
               {branches.map((branch) => (
                 <li key={branch.slug}>
                   <Link
                     href={`/locations/${branch.slug}`}
                     data-cursor="link"
-                    className="group block text-[0.92rem] leading-relaxed text-ash transition-colors hover:text-bone"
+                    className="group block text-[1.84rem] leading-relaxed text-ash transition-colors hover:text-bone"
                   >
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-gold-bright" strokeWidth={1.6} aria-hidden="true" />
+                      <MapPin className="h-7 w-7 text-gold-bright" strokeWidth={1.6} aria-hidden="true" />
                       {branch.name}
                     </span>
-                    <span className="mt-0.5 block pl-4 text-[0.78rem] text-ash">
+                    <span className="mt-0.5 block pl-4 text-[1.56rem] text-ash">
                       {branch.pincode} · {branch.badge}
                     </span>
                   </Link>
@@ -144,13 +144,13 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="relative overflow-hidden border-t border-line-soft py-8">
+        <div className="relative overflow-hidden border-t border-line-soft py-16">
           {/* Drawn as a clipped gradient rather than a fill colour: it keeps the
               watermark look while staying out of the text-contrast contract,
               because the glyphs themselves are transparent. */}
           <p
             aria-hidden="true"
-            className="pointer-events-none select-none truncate bg-clip-text font-display text-[clamp(3.2rem,11vw,10rem)] leading-none tracking-[-0.02em] text-transparent"
+            className="pointer-events-none select-none truncate bg-clip-text font-display text-[clamp(6.4rem,22vw,20rem)] leading-none tracking-[-0.02em] text-transparent"
             style={{
               backgroundImage:
                 "linear-gradient(180deg, color-mix(in oklab, var(--text-primary) 7%, transparent), color-mix(in oklab, var(--text-primary) 1%, transparent))",
@@ -160,23 +160,23 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-line-soft py-8 sm:flex-row sm:items-center">
-          <p className="text-[0.75rem] tracking-[0.1em] text-ash">
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-line-soft py-16 sm:flex-row sm:items-center">
+          <p className="text-[1.5rem] tracking-[0.1em] text-ash">
             © 2026 AK Gold Company. All Rights Reserved.
           </p>
           <div className="flex flex-wrap items-center gap-5">
-            <span className="text-[0.68rem] uppercase tracking-[0.24em] text-ash">
+            <span className="text-[1.36rem] uppercase tracking-[0.24em] text-ash">
               Gold & Silver Buyers · Hyderabad, Telangana
             </span>
             <Link
               href="/contact"
-              className="text-[0.68rem] uppercase tracking-[0.24em] text-ash transition-colors hover:text-gold-bright"
+              className="text-[1.36rem] uppercase tracking-[0.24em] text-ash transition-colors hover:text-gold-bright"
             >
               Contact
             </Link>
             <Link
               href="/privacy"
-              className="text-[0.68rem] uppercase tracking-[0.24em] text-ash transition-colors hover:text-gold-bright"
+              className="text-[1.36rem] uppercase tracking-[0.24em] text-ash transition-colors hover:text-gold-bright"
             >
               Privacy
             </Link>
@@ -184,9 +184,9 @@ export function Footer() {
               href="#main"
               aria-label="Back to top"
               data-cursor="link"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ash transition-all duration-500 hover:border-gold/40 hover:text-gold-bright"
+              className="inline-flex h-20 w-20 items-center justify-center rounded-full border border-line text-ash transition-all duration-500 hover:border-gold/40 hover:text-gold-bright"
             >
-              <ArrowUp className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+              <ArrowUp className="h-8 w-8" strokeWidth={1.6} aria-hidden="true" />
             </a>
           </div>
         </div>
