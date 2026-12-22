@@ -155,9 +155,11 @@
   --color-veil-soft: var(--veil-soft);
   --color-veil-strong: var(--veil-strong);
 
-  /* Playfair Display replaces Instrument Serif: Instrument Serif ships a single
-     400 weight, so "bold" headings could only be faked by the browser. */
-  --font-display: var(--font-playfair), "Times New Roman", serif;
+  /* Playfair Display is no longer loaded through next/font/google, so the
+     variable resolves to a local/system serif stack instead of a build-time
+     font download. */
+  --font-playfair: "Times New Roman", Georgia, serif;
+  --font-display: var(--font-playfair);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 

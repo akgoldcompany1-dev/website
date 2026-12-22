@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_Telugu, Playfair_Display } from "next/font/google";
+import { Inter, Noto_Sans_Telugu } from "next/font/google";
 import { ThemeProvider } from "@/lib/theme";
 import { THEME_STORAGE_KEY } from "@/lib/theme-storage";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -12,17 +12,11 @@ import { SITE_URL, site } from "@/lib/site";
 import "./globals.css";
 
 /**
- * Playfair Display carries real 500–700 weights, which is what makes headings
- * look solid instead of thin. Instrument Serif (the previous face) only exists
- * at 400, so any "bold" heading would have been synthetically smeared.
+ * The display face is now a local/system serif stack. Playfair Display was
+ * fetched through next/font/google and failed during the Netlify production
+ * build, so the site no longer depends on a build-time Google Fonts download
+ * for headings.
  */
-const display = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair",
-  display: "swap",
-});
 
 const sans = Inter({
   subsets: ["latin"],
@@ -96,7 +90,7 @@ export default function RootLayout({
     <html
       lang="en-IN"
       suppressHydrationWarning
-      className={`${display.variable} ${sans.variable} ${telugu.variable}`}
+      className={`${sans.variable} ${telugu.variable}`}
     >
       <head>
         <script
