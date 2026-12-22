@@ -13,17 +13,19 @@ import { site } from "@/lib/site";
 const PATH = "/gold-buyers-in-hyderabad";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Compare Gold Buyers in Hyderabad: What to Ask | AK Gold",
+  title: "Trusted Gold Buyers in Hyderabad | AK Gold Company",
   description:
-    "How to compare gold buyers in Hyderabad: what purity and weight do to the price, the questions to ask, and the branches each business publishes.",
+    "Looking for trusted gold buyers in Hyderabad? AK Gold Company offers transparent gold testing, valuation and convenient gold-buying services at verified branches and doorstep locations.",
   path: PATH,
   keywords: [
+    "Trusted Gold Buyers in Hyderabad",
+    "Trusted Old Gold Buyers in Hyderabad",
+    "Reliable Gold Buyers in Hyderabad",
+    "Genuine Gold Buyers in Hyderabad",
+    "Best Gold Buyers in Hyderabad",
+    "Gold Buyers Near Me",
     "gold buyers in Hyderabad",
     "old gold buyers in Hyderabad",
-    "gold buying companies in Hyderabad",
-    "sell old gold in Hyderabad",
-    "gold jewellery buyers in Hyderabad",
-    "gold buyers near me",
   ],
 });
 
@@ -63,12 +65,41 @@ const faqs = [
   },
 ];
 
+const trustFaqs = [
+  {
+    q: "How can I identify trusted gold buyers in Hyderabad?",
+    a: "Look for a fixed address you can return to, identity verification as a normal step, a visible scale and a non-destructive purity test done in front of you, a written calculation showing weight, purity, rate and deduction, payment in your name by a method you chose, and a clear answer on whether the business is a buyer, a lender, or both. Compare two buyers on the same day using the same four numbers before you decide.",
+  },
+  {
+    q: "How does AK Gold Company test old gold purity?",
+    a: "At the counter, non-destructively, in front of you. Each item is weighed separately and tested; soldered joints, repairs and mixed-metal clasps can read below the hallmark. The reading is shown to you before any price is mentioned.",
+  },
+  {
+    q: "Does AK Gold Company buy broken gold jewellery?",
+    a: "Yes. Torn chains, single earrings, bent bangles, snapped clasps, melted pieces and workshop scrap are bought at the same gold-content rate as intact pieces. Stones and non-gold parts are removed before weighing.",
+  },
+  {
+    q: "Can I sell old gold through doorstep service?",
+    a: "Yes, where coverage allows. You request a visit by phone or WhatsApp, we confirm whether your area is covered and agree a time, and the gold is weighed, tested and valued in front of you at your home. Coverage is the first thing we confirm before arranging a visit.",
+  },
+  {
+    q: "How is the value of old gold calculated?",
+    a: "Weight in grams multiplied by purity multiplied by the per-gram rate for that purity, less any deduction stated upfront. Making charges, GST paid at purchase and design cost are not part of the metal value. The calculation is written down line by line before you decide.",
+  },
+  {
+    q: "Where can I find AK Gold Company branches in Hyderabad?",
+    a: "Five counters: Kukatpally, Chanda Nagar, Chinthal, Beeramguda and Punjagutta. Addresses and directions are on our locations page. Call before travelling to confirm the counter is open and to get the rate for the day.",
+  },
+];
+
+const allFaqs = [...faqs, ...trustFaqs];
+
 export default function GoldBuyersInHyderabadPage() {
   return (
     <PageShell>
       <PageHero
         eyebrow="Comparison guide · Hyderabad"
-        h1="Gold Buyers in Hyderabad: How to Compare Your Options"
+        h1="Trusted Gold Buyers in Hyderabad: How to Compare Your Options"
         intro={[
           "There are more gold buyers in Hyderabad than most people realise — national chains, regional networks with a dozen counters, and single-shop buyers in most colonies. They all quote against the same metal rate, so the difference in what you are offered comes from somewhere else.",
           "This page explains how to compare them, what purity and weight actually do to the price, and the questions worth asking before you hand anything over. It also lists the gold-buying businesses we could verify in Hyderabad, with the branch each one publishes, so you can check the options yourself.",
@@ -297,6 +328,163 @@ export default function GoldBuyersInHyderabadPage() {
                 ))}
               </ul>
             </article>
+
+            <article className="max-w-3xl">
+              <BilingualHeading
+                as="h2"
+                className="font-display text-[clamp(1.45rem,2.6vw,2.1rem)] leading-[1.15] text-bone"
+              >
+                Why Choose AK Gold Company as Your Trusted Gold Buyer in Hyderabad?
+              </BilingualHeading>
+              <div className="mt-5 space-y-4 text-[0.93rem] leading-[1.9] text-ash">
+                <p>
+                  AK Gold Company is an independent gold buyer in Hyderabad with
+                  five counters. We buy old, unused, broken and pledged gold, and
+                  eligible silver, and we test and value everything at the counter
+                  in front of you. We do not claim to be the best or
+                  highest-paying buyer — we cannot measure that, and neither can a
+                  review count. What we can do is show you exactly how the price is
+                  calculated, which is the part that matters when you compare.
+                </p>
+              </div>
+              <ul className="mt-5 space-y-3">
+                {[
+                  "Transparent gold testing and purity evaluation: a non-destructive test at the counter, with the reading shown to you before any price is mentioned.",
+                  "Clear explanation of the valuation process: weight, purity, per-gram rate and deduction written down line by line.",
+                  "Professional customer service: a staff member sits with you at the counter; no appointment and no obligation.",
+                ].map((point) => (
+                  <li
+                    key={point.slice(0, 30)}
+                    className="flex gap-3 text-[0.92rem] leading-[1.8] text-ash"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+                <li className="flex gap-3 text-[0.92rem] leading-[1.8] text-ash">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold"
+                  />
+                  <span>
+                    Old, used and broken gold jewellery buying: necklaces,
+                    bangles, chains, rings, single earrings and bent bangles are
+                    all valued on gold content. See our{" "}
+                    <Link
+                      href="/old-gold-buyers-hyderabad"
+                      className="text-bone/85 underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold-bright"
+                    >
+                      old gold buyers in Hyderabad
+                    </Link>{" "}
+                    and{" "}
+                    <Link
+                      href="/broken-gold-buyers-hyderabad"
+                      className="text-bone/85 underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold-bright"
+                    >
+                      broken gold buyers in Hyderabad
+                    </Link>{" "}
+                    pages, plus our{" "}
+                    <Link
+                      href="/gold-jewellery-buyers-hyderabad"
+                      className="text-bone/85 underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold-bright"
+                    >
+                      gold jewellery buyers in Hyderabad
+                    </Link>{" "}
+                    page for karat-wise buying of coins, bangles and chains.
+                  </span>
+                </li>
+                <li className="flex gap-3 text-[0.92rem] leading-[1.8] text-ash">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold"
+                  />
+                  <span>
+                    Eligible silver item buying, where relevant: old silver
+                    jewellery, ornaments and articles are bought on the same
+                    transparent process. See{" "}
+                    <Link
+                      href="/services"
+                      className="text-bone/85 underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold-bright"
+                    >
+                      our gold buying services in Hyderabad
+                    </Link>
+                    .
+                  </span>
+                </li>
+                <li className="flex gap-3 text-[0.92rem] leading-[1.8] text-ash">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold"
+                  />
+                  <span>
+                    Convenient doorstep gold-buying service: available when
+                    travelling to a branch is difficult; coverage is confirmed
+                    before a visit is arranged. See{" "}
+                    <Link
+                      href="/doorstep-gold-buying-hyderabad"
+                      className="text-bone/85 underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold-bright"
+                    >
+                      doorstep gold buying in Hyderabad
+                    </Link>
+                    .
+                  </span>
+                </li>
+                <li className="flex gap-3 text-[0.92rem] leading-[1.8] text-ash">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold"
+                  />
+                  <span>
+                    Verified AK Gold Company branch locations: five counters in
+                    Hyderabad, listed on our{" "}
+                    <Link
+                      href="/locations"
+                      className="text-bone/85 underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold-bright"
+                    >
+                      locations page
+                    </Link>
+                    . Call before travelling to confirm the counter is open.
+                  </span>
+                </li>
+              </ul>
+              <ol className="mt-6 space-y-4">
+                {[
+                  {
+                    title: "Walk in or request a visit",
+                    copy: "Visit any of the five branches with no appointment, or call to arrange a doorstep valuation where coverage allows.",
+                  },
+                  {
+                    title: "Weighing and purity testing",
+                    copy: "Each item is weighed separately and tested in front of you. Stones and non-gold parts are removed before weighing.",
+                  },
+                  {
+                    title: "The price, written down",
+                    copy: "Weight, purity, per-gram rate and deduction are shown as a calculation before you decide anything.",
+                  },
+                  {
+                    title: "You decide, then payment",
+                    copy: "Accept and we complete the paperwork and pay the same day by cash within legal limits, or by bank transfer, UPI or cheque in your name. Decline and you take your gold home.",
+                  },
+                ].map((item, index) => (
+                  <li key={item.title} className="glass flex gap-4 rounded-2xl p-5">
+                    <span className="font-display text-[1.05rem] leading-none text-gold-bright tabular-nums">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>
+                      <span className="block text-[0.92rem] font-medium tracking-[0.01em] text-bone">
+                        {item.title}
+                      </span>
+                      <span className="mt-1.5 block text-[0.88rem] leading-[1.8] text-ash">
+                        {item.copy}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </article>
           </div>
 
           <aside className="lg:col-span-4">
@@ -482,6 +670,12 @@ export default function GoldBuyersInHyderabadPage() {
         heading="Comparing gold buyers: common questions"
       />
 
+      <FaqList
+        items={trustFaqs}
+        tone="soft"
+        heading="Trusted gold buying: common questions"
+      />
+
       <CtaBand
         title="Compare us like you compare the others"
         copy="Bring your gold to any of the five branches, see the weight, the purity reading and the rate, hear the deduction in rupees, and then decide. If our offer is not the better one, sell elsewhere — we would rather be compared than assumed."
@@ -506,12 +700,12 @@ export default function GoldBuyersInHyderabadPage() {
         data={graph([
           webPageNode({
             path: PATH,
-            title: "Compare Gold Buyers in Hyderabad: What to Ask | AK Gold",
+            title: "Trusted Gold Buyers in Hyderabad | AK Gold Company",
             description:
-              "How to compare gold buyers in Hyderabad, what purity and weight do to the price, and a verified list of gold-buying businesses in the city.",
+              "Looking for trusted gold buyers in Hyderabad? AK Gold Company offers transparent gold testing, valuation and convenient gold-buying services at verified branches and doorstep locations.",
           }),
           breadcrumbNode(crumbs),
-          faqNode(faqs, PATH),
+          faqNode(allFaqs, PATH),
         ])}
       />
     </PageShell>
