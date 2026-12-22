@@ -161,6 +161,10 @@
   --font-playfair: "Times New Roman", Georgia, serif;
   --font-display: var(--font-playfair);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Noto Sans Telugu is no longer loaded through next/font/google, so the
+     variable resolves to a local/system stack with Telugu-capable fonts. */
+  --font-telugu: "Noto Sans Telugu", "Mandali", "Gautami", "Vani", system-ui, sans-serif;
 }
 
 @layer base {

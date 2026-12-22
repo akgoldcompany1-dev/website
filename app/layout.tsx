@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_Telugu } from "next/font/google";
+import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/lib/theme";
 import { THEME_STORAGE_KEY } from "@/lib/theme-storage";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -25,16 +25,10 @@ const sans = Inter({
 });
 
 /**
- * Telugu is loaded without preload so it is fetched only where a Telugu block
- * exists, and costs nothing on the English pages.
+ * Telugu is no longer loaded through next/font/google: the remote Google font
+ * fetch failed during the Netlify production build. The variable resolves to
+ * a local/system stack with Telugu-capable fonts instead.
  */
-const telugu = Noto_Sans_Telugu({
-  subsets: ["telugu"],
-  weight: ["400", "600"],
-  variable: "--font-telugu",
-  display: "swap",
-  preload: false,
-});
 
 // Route-level metadata (title, description, canonical, Open Graph and robots)
 // is set on every page through pageMetadata() in lib/seo.ts. The root layout
@@ -90,7 +84,7 @@ export default function RootLayout({
     <html
       lang="en-IN"
       suppressHydrationWarning
-      className={`${sans.variable} ${telugu.variable}`}
+      className={sans.variable}
     >
       <head>
         <script
