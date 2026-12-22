@@ -170,6 +170,12 @@ export const serviceContent: ServicePage[] = [
     ],
     sections: [
       {
+        h2: "Who this service fits",
+        paragraphs: [
+          "This page is for inherited, worn, unwanted and no-bill jewellery: pieces you no longer wear, sets from earlier generations, and ornaments that arrive without paperwork.",
+        ],
+      },
+      {
         h2: "What counts as old gold",
         paragraphs: [
           "\"Old gold\" is not a technical category. It is simply gold that has already been bought and worn: inherited necklaces, wedding bangles from the 1990s, a mangalsutra that is no longer worn, earrings from a previous generation, or a set that was exchanged and never melted down.",
@@ -267,6 +273,12 @@ export const serviceContent: ServicePage[] = [
     ],
     sections: [
       {
+        h2: "Who this service fits",
+        paragraphs: [
+          "This page is for damaged chains, single earrings, melted gold and scrap: pieces that are torn, bent, snapped or incomplete, including workshop off-cuts and filings.",
+        ],
+      },
+      {
         h2: "What we accept",
         bullets: [
           "Chains with broken links, missing clasps or a snapped hook.",
@@ -351,6 +363,7 @@ export const serviceContent: ServicePage[] = [
       { href: "/gold-jewellery-buyers-hyderabad", label: "Gold jewellery buyers" },
       { href: "/sell-gold-hyderabad", label: "Sell gold in Hyderabad" },
       { href: "/gold-rate-today-hyderabad", label: "Today's gold rate" },
+      { href: "/gold-buyers-in-hyderabad", label: "Compare gold buyers in Hyderabad" },
     ],
     serviceType: "Broken gold buying",
     heroNote: "Torn chains · Single earrings · Bent bangles",
@@ -368,6 +381,12 @@ export const serviceContent: ServicePage[] = [
       "The process is deliberately unglamorous. Weigh, test, calculate, explain. The design and the shop it came from are not part of the price; the gold content is.",
     ],
     sections: [
+      {
+        h2: "Who this service fits",
+        paragraphs: [
+          "This page is for karats, coins, bars, hallmarking, stones and antique jewellery: intact pieces where the karat, hallmark and construction decide the value.",
+        ],
+      },
       {
         h2: "Karat by karat: what each piece is actually worth",
         paragraphs: [

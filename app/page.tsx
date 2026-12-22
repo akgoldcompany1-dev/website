@@ -86,6 +86,16 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-5 text-[0.88rem] text-ash">
+              Comparing counters before you sell?{" "}
+              <Link
+                href="/gold-buyers-in-hyderabad"
+                className="text-bone/85 underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold-bright"
+              >
+                Compare gold buyers in Hyderabad
+              </Link>
+              .
+            </p>
           </div>
         </section>
 

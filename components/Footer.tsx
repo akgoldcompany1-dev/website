@@ -81,6 +81,15 @@ export function Footer() {
                   Gold selling guides
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/gold-buyers-in-hyderabad"
+                  data-cursor="link"
+                  className="text-[0.82rem] text-ash transition-colors hover:text-bone"
+                >
+                  Compare gold buyers in Hyderabad
+                </Link>
+              </li>
             </ul>
           </div>
 

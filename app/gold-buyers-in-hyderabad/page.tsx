@@ -13,7 +13,7 @@ import { site } from "@/lib/site";
 const PATH = "/gold-buyers-in-hyderabad";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Gold Buyers in Hyderabad – Compare Your Options | AK Gold Company",
+  title: "Compare Gold Buyers in Hyderabad: What to Ask | AK Gold",
   description:
     "How to compare gold buyers in Hyderabad: what purity and weight do to the price, the questions to ask, and the branches each business publishes.",
   path: PATH,
@@ -417,6 +417,13 @@ export default function GoldBuyersInHyderabadPage() {
               >
                 sell gold in Hyderabad
               </Link>{" "}
+              . For a plain list of everything we buy, see our{" "}
+              <Link
+                href="/services"
+                className="text-bone/85 underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold-bright"
+              >
+                gold buying services in Hyderabad
+              </Link>{" "}
               page, along with what to bring and how payment works.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
@@ -432,6 +439,13 @@ export default function GoldBuyersInHyderabadPage() {
                 className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-[0.62rem] uppercase tracking-[0.16em] text-bone/80 transition-colors hover:border-gold/45 hover:text-gold-bright"
               >
                 Today&apos;s gold rate
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-[0.62rem] uppercase tracking-[0.16em] text-bone/80 transition-colors hover:border-gold/45 hover:text-gold-bright"
+              >
+                Our services
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
               </Link>
             </div>
@@ -476,6 +490,7 @@ export default function GoldBuyersInHyderabadPage() {
       <RelatedLinks
         heading="Keep reading"
         links={[
+          { href: "/services", label: "Gold buying services in Hyderabad" },
           { href: "/sell-gold-hyderabad", label: "Sell gold in Hyderabad" },
           { href: "/old-gold-buyers-hyderabad", label: "Old gold buyers in Hyderabad" },
           { href: "/gold-jewellery-buyers-hyderabad", label: "Gold jewellery buyers" },
@@ -491,7 +506,7 @@ export default function GoldBuyersInHyderabadPage() {
         data={graph([
           webPageNode({
             path: PATH,
-            title: "Gold Buyers in Hyderabad – Compare Your Options",
+            title: "Compare Gold Buyers in Hyderabad: What to Ask | AK Gold",
             description:
               "How to compare gold buyers in Hyderabad, what purity and weight do to the price, and a verified list of gold-buying businesses in the city.",
           }),

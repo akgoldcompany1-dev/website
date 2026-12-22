@@ -7,20 +7,49 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { BranchCards } from "@/components/site/BranchCards";
 import {
   breadcrumbNode,
+  faqNode,
   graph,
   pageMetadata,
   webPageNode,
 } from "@/lib/seo";
 import { serviceContent } from "@/lib/content/services";
-import { site } from "@/lib/site";
+import { site, SITE_URL } from "@/lib/site";
+import { FaqList, RelatedLinks } from "@/components/site/ContentBlocks";
 
 const crumbs = [
   { name: "Home", path: "/" },
   { name: "Services", path: "/services" },
 ];
 
+const faqs = [
+  {
+    q: "Which service fits old jewellery I no longer wear?",
+    a: "Use old gold buying for inherited, worn, unwanted and no-bill jewellery. The page covers what counts as old gold, how it is priced and what to bring.",
+  },
+  {
+    q: "Do you buy broken chains or single earrings?",
+    a: "Yes. Broken gold buying covers damaged chains, single earrings, melted gold and scrap, all valued on gold content.",
+  },
+  {
+    q: "Do you buy gold coins and bars?",
+    a: "Yes. Gold jewellery buying covers karats, coins, bars, hallmarking, stones and antique jewellery.",
+  },
+  {
+    q: "Can you help release pledged gold?",
+    a: "Yes. We settle the outstanding loan with your lender, then value and buy the gold at the current rate.",
+  },
+  {
+    q: "Is there a minimum weight to sell?",
+    a: "No. Any weight from a single gram upwards is accepted at all five branches.",
+  },
+  {
+    q: "Do you offer doorstep gold buying?",
+    a: "Yes, for gold and silver. Request by phone or WhatsApp; coverage, timing and any visit charge are confirmed before the visit.",
+  },
+];
+
 export const metadata: Metadata = pageMetadata({
-  title: "Gold Buying Services in Hyderabad | Old & Broken Gold | AK Gold",
+  title: "Gold Buying Services in Hyderabad | AK Gold Company",
   description:
     "We buy old gold, broken jewellery, coins and ornaments across Hyderabad. Transparent purity testing, market-linked rates, and payment on the spot.",
   path: "/services",
@@ -133,6 +162,53 @@ export default function ServicesPage() {
         </p>
       </Section>
 
+      <Section tone="soft" eyebrow="Choose" title="Which service fits your item?">
+        <div className="max-w-3xl space-y-4 text-[0.93rem] leading-[1.9] text-ash">
+          <p>
+            Match the item to the service, then read the detail page for that
+            type of gold.
+          </p>
+          <ul className="space-y-3">
+            <li>
+              <Link
+                href="/old-gold-buyers-hyderabad"
+                className="text-bone/85 underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold-bright"
+              >
+                Old gold buying
+              </Link>{" "}
+              — inherited, worn, unwanted and no-bill jewellery.
+            </li>
+            <li>
+              <Link
+                href="/broken-gold-buyers-hyderabad"
+                className="text-bone/85 underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold-bright"
+              >
+                Broken gold buying
+              </Link>{" "}
+              — damaged chains, single earrings, melted gold and scrap.
+            </li>
+            <li>
+              <Link
+                href="/gold-jewellery-buyers-hyderabad"
+                className="text-bone/85 underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold-bright"
+              >
+                Gold jewellery buying
+              </Link>{" "}
+              — karats, coins, bars, hallmarking, stones and antique jewellery.
+            </li>
+            <li>
+              <Link
+                href="/gold-buyers-in-hyderabad"
+                className="text-bone/85 underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold-bright"
+              >
+                Compare gold buyers in Hyderabad
+              </Link>{" "}
+              — how to compare counters and what to ask before you sell.
+            </li>
+          </ul>
+        </div>
+      </Section>
+
       <Section eyebrow="Doorstep" title="Cannot travel to a branch?">
         <p className="max-w-3xl text-[0.93rem] leading-[1.9] text-ash">
           AK Gold Company can arrange a doorstep valuation for gold or silver you
@@ -175,16 +251,48 @@ export default function ServicesPage() {
         <BranchCards compact />
       </Section>
 
+      <FaqList items={faqs} tone="soft" heading="Questions about our services" />
+
+      <RelatedLinks
+        heading="Keep reading"
+        links={[
+          { href: "/gold-buyers-in-hyderabad", label: "Compare gold buyers in Hyderabad" },
+          { href: "/faq", label: "All gold selling questions" },
+          { href: "/blog", label: "Gold selling guides" },
+          { href: "/contact", label: "Contact a branch" },
+        ]}
+      />
+
       <CtaBand />
       <JsonLd
         data={graph([
           webPageNode({
             path: "/services",
-            title: "Gold Buying Services in Hyderabad",
+            title: "Gold Buying Services in Hyderabad | AK Gold Company",
             description:
               "Old gold, broken gold, jewellery, coins and pledged gold buying across five Hyderabad branches.",
           }),
           breadcrumbNode(crumbs),
+          faqNode(faqs, "/services"),
+          {
+            "@type": "ItemList",
+            "@id": `${SITE_URL}/services#services`,
+            name: "Gold and silver buying services in Hyderabad",
+            itemListElement: [
+              ...serviceContent.map((service, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: service.h1,
+                url: `${SITE_URL}${service.slug}`,
+              })),
+              {
+                "@type": "ListItem",
+                position: serviceContent.length + 1,
+                name: "Silver Buyers in Hyderabad",
+                url: `${SITE_URL}/silver-buyers-in-hyderabad`,
+              },
+            ],
+          },
         ])}
       />
     </PageShell>

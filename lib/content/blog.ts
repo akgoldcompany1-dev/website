@@ -135,7 +135,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "why-gold-buyers-deduct-making-charges",
-    title: "Why Gold Buyers Deduct So Much: Making Charges and Melting Loss Explained",
+    title: "Why Gold Buyers Deduct Making Charges",
     metaTitle: "Why Gold Buyers Deduct Making Charges | Hyderabad Guide",
     metaDescription:
       "Why the offer is lower than the showroom rate: making charges, wastage, melting loss and purity readings explained without the sales talk.",
@@ -241,6 +241,10 @@ export const blogPosts: BlogPost[] = [
     ],
     related: [
       { href: "/sell-gold-hyderabad", label: "Sell gold in Hyderabad" },
+      { href: "/old-gold-buyers-hyderabad", label: "Old gold buyers in Hyderabad" },
+      { href: "/broken-gold-buyers-hyderabad", label: "Broken gold buyers" },
+      { href: "/gold-buyers-in-hyderabad", label: "Compare gold buyers in Hyderabad" },
+      { href: "/locations/kukatpally", label: "AK Gold Company — Kukatpally branch" },
       { href: "/gold-rate-today-hyderabad", label: "How the gold rate works" },
       { href: "/gold-jewellery-buyers-hyderabad", label: "Gold jewellery buyers" },
     ],
@@ -344,6 +348,7 @@ export const blogPosts: BlogPost[] = [
       { href: "/gold-rate-today-hyderabad", label: "Gold rate in Hyderabad" },
       { href: "/sell-gold-hyderabad", label: "Sell gold in Hyderabad" },
       { href: "/gold-jewellery-buyers-hyderabad", label: "Karat and jewellery buying" },
+      { href: "/gold-buyers-in-hyderabad", label: "Compare gold buyers in Hyderabad" },
     ],
     image: {
       src: "/images/gold-bars.jpg",
@@ -438,6 +443,7 @@ export const blogPosts: BlogPost[] = [
       { href: "/old-gold-buyers-hyderabad", label: "Old gold buyers in Hyderabad" },
       { href: "/broken-gold-buyers-hyderabad", label: "Broken gold buyers" },
       { href: "/gold-jewellery-buyers-hyderabad", label: "Gold jewellery buyers" },
+      { href: "/gold-buyers-in-hyderabad", label: "Compare gold buyers in Hyderabad" },
     ],
     image: {
       src: "/images/gold-chain.jpg",
