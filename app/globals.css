@@ -1162,6 +1162,39 @@ body {
   }
 }
 
+/* ---------- Enquiry popup ----------
+   Fade-in for the backdrop and a lift-and-scale for the card. The global
+   reduced-motion rule shortens both. */
+
+@keyframes enquiry-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes enquiry-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.enquiry-overlay {
+  animation: enquiry-fade 340ms ease-out both;
+}
+
+.enquiry-card {
+  animation: enquiry-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: 50% 60%;
+}
+
 /* Charminar hero watermark: brighten on dark, darken on light. */
 .charminar-watermark {
   mix-blend-mode: normal;
