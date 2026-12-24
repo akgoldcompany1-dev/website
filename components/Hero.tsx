@@ -44,9 +44,9 @@ export function Hero() {
               width={1024}
               height={981}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 85vw, 56rem"
-              className="h-auto w-full object-contain opacity-[0.24] sm:opacity-[0.26] lg:opacity-[0.28] brightness-75 dark:brightness-150 contrast-110"
-              loading="lazy"
-              decoding="async"
+              className="charminar-watermark h-auto w-full object-contain opacity-[0.40] sm:opacity-[0.45] lg:opacity-[0.50]"
+              loading="eager"
+              fetchPriority="high"
             />
           </div>
           <div className="flex items-center gap-3">

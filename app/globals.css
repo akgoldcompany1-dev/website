@@ -1161,3 +1161,13 @@ body {
     line-height: 1.5;
   }
 }
+
+/* Charminar hero watermark: brighten on dark, darken on light. */
+.charminar-watermark {
+  mix-blend-mode: normal;
+  filter: brightness(0.6) contrast(1.1);
+}
+[data-theme="dark"] .charminar-watermark {
+  mix-blend-mode: normal;
+  filter: brightness(1.9) contrast(1.1);
+}
