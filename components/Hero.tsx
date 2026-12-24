@@ -35,20 +35,6 @@ export function Hero() {
           copy column itself is interactive. */}
       <div className="pointer-events-none relative z-10 mx-auto flex min-h-[calc(100svh-3.25rem)] w-full max-w-7xl flex-col justify-center px-5 pb-6 pt-24 sm:px-8 lg:pb-7 lg:pt-24">
         <div className="pointer-events-auto relative max-w-[40rem]">
-          {/* Charminar watermark behind the English hero heading. */}
-          <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 w-[150%] max-w-[56rem]">
-            <Image
-              src="/brand/charminar.png"
-              alt=""
-              aria-hidden="true"
-              width={1024}
-              height={981}
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 85vw, 56rem"
-              className="charminar-watermark h-auto w-full object-contain opacity-[0.40] sm:opacity-[0.45] lg:opacity-[0.50]"
-              loading="eager"
-              fetchPriority="high"
-            />
-          </div>
           <div className="flex items-center gap-3">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold/70" />
@@ -57,15 +43,32 @@ export function Hero() {
             <span className="eyebrow">Gold &amp; Silver Buyers in Hyderabad — Five Branches</span>
           </div>
 
-          <BilingualHeading
-            as="h1"
-            className="type-hero relative z-10 mt-5 font-display text-bone break-words"
-            te="హైదరాబాద్‌లో మీరు బంగారం అమ్మాలనుకుంటున్నారా?"
-          >
-            <span className="block">Gold Buyers in</span>
-            <span className="block">Hyderabad.</span>
-            <span className="text-gold-gradient block">Instant Cash.</span>
-          </BilingualHeading>
+          {/* The watermark is anchored to the heading itself, so it stays behind
+              the headline on every screen size, not below it on phones. */}
+          <div className="relative mt-5">
+            <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 w-[150%] max-w-[56rem] -translate-x-1/2 -translate-y-1/2">
+              <Image
+                src="/brand/charminar.png"
+                alt=""
+                aria-hidden="true"
+                width={1024}
+                height={981}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 85vw, 56rem"
+                className="charminar-watermark h-auto w-full object-contain opacity-[0.40] sm:opacity-[0.45] lg:opacity-[0.50]"
+                loading="eager"
+                fetchPriority="high"
+              />
+            </div>
+            <BilingualHeading
+              as="h1"
+              className="type-hero relative z-10 font-display text-bone break-words"
+              te="హైదరాబాద్‌లో మీరు బంగారం అమ్మాలనుకుంటున్నారా?"
+            >
+              <span className="block">Gold Buyers in</span>
+              <span className="block">Hyderabad.</span>
+              <span className="text-gold-gradient block">Instant Cash.</span>
+            </BilingualHeading>
+          </div>
 
           <p className="relative z-10 mt-5 max-w-[32rem] text-[0.93rem] leading-[1.75] text-ash sm:text-[0.97rem]">
             Sell old, broken or pledged gold — or old silver — at any of our
