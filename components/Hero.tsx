@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, Phone, Star } from "lucide-react";
 import { CtaLink } from "@/components/ui";
@@ -20,8 +21,9 @@ export function Hero() {
   const reduced = useReducedMotion();
 
   return (
-    <section id="home" className="grain relative isolate bg-ink">
+    <section id="home" className="grain relative isolate overflow-hidden bg-ink">
       <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(55%_45%_at_74%_40%,rgba(216,178,100,0.09),transparent_70%)]" />
+
 
       <HeroCarousel
         variant="stage"
@@ -32,7 +34,21 @@ export function Hero() {
           must not swallow pointer events over the carousel's controls; only the
           copy column itself is interactive. */}
       <div className="pointer-events-none relative z-10 mx-auto flex min-h-[calc(100svh-3.25rem)] w-full max-w-7xl flex-col justify-center px-5 pb-6 pt-24 sm:px-8 lg:pb-7 lg:pt-24">
-        <div className="pointer-events-auto max-w-[40rem]">
+        <div className="pointer-events-auto relative max-w-[40rem]">
+          {/* Charminar watermark behind the English hero heading. */}
+          <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 w-[150%] max-w-[56rem]">
+            <Image
+              src="/brand/charminar.png"
+              alt=""
+              aria-hidden="true"
+              width={1024}
+              height={981}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 85vw, 56rem"
+              className="h-auto w-full object-contain opacity-[0.24] sm:opacity-[0.26] lg:opacity-[0.28] brightness-75 dark:brightness-150 contrast-110"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
           <div className="flex items-center gap-3">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold/70" />
@@ -43,7 +59,7 @@ export function Hero() {
 
           <BilingualHeading
             as="h1"
-            className="type-hero mt-5 font-display text-bone break-words"
+            className="type-hero relative z-10 mt-5 font-display text-bone break-words"
             te="హైదరాబాద్‌లో మీరు బంగారం అమ్మాలనుకుంటున్నారా?"
           >
             <span className="block">Gold Buyers in</span>
@@ -51,13 +67,13 @@ export function Hero() {
             <span className="text-gold-gradient block">Instant Cash.</span>
           </BilingualHeading>
 
-          <p className="mt-5 max-w-[32rem] text-[0.93rem] leading-[1.75] text-ash sm:text-[0.97rem]">
+          <p className="relative z-10 mt-5 max-w-[32rem] text-[0.93rem] leading-[1.75] text-ash sm:text-[0.97rem]">
             Sell old, broken or pledged gold — or old silver — at any of our
             five Hyderabad branches. Free purity testing in front of you, a
             price based on today&apos;s market rate, and payment the same day.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="relative z-10 mt-7 flex flex-wrap items-center gap-3">
             <CtaLink href={waLink()} external ariaLabel="Get your gold valued on WhatsApp">
               Get Your Gold Valued
             </CtaLink>
