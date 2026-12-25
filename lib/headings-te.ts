@@ -183,6 +183,7 @@ export const TE_HEADINGS: Record<string, string> = {
   "Phone": "ఫోన్",
   "Photo ID": "ఫోటో గుర్తింపు కార్డు",
   "Pledged Gold": "తాకట్టు బంగారం",
+  "We Release Pledged Gold": "మేము తాకట్టు బంగారాన్ని విడిపించుకోవడంలో సహాయం చేస్తాము",
   "Pledged gold conversations": "తాకట్టు బంగారం గురించి సంభాషణలు",
   "Punjagutta": "పంజాగుట్ట",
   "Quiet counter, no rush": "ప్రశాంతమైన కౌంటర్, తొందర లేదు",

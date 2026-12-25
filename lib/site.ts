@@ -323,7 +323,7 @@ export const services = [
   },
   {
     index: "04",
-    title: "Pledged Gold",
+    title: "We Release Pledged Gold",
     copy: "We settle the outstanding loan with your lender, then value and buy the gold at the current rate.",
     href: "/release-pledged-gold-hyderabad",
     icon: "handshake",

@@ -17,6 +17,7 @@ type FormState = {
 const EMPTY: FormState = { name: "", mobile: "", location: "", pincode: "" };
 
 const SEEN_KEY = "ak-enquiry-popup-seen";
+const OPEN_DELAY_MS = 10000;
 
 const fieldClass =
   "h-[54px] w-full rounded-2xl border border-[#d8c189] bg-white/75 pl-12 pr-4 text-[#241c10] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] outline-none transition-all duration-300 placeholder:text-[#9a8a70] focus:border-[#b58a38] focus:bg-white focus:shadow-[0_0_0_4px_rgba(201,162,77,0.18)]";
@@ -31,14 +32,15 @@ export function EnquiryPopup() {
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    // Show once per browser session, as soon as the page loads.
+    // Show once per browser session, 10 seconds after the page loads.
     if (typeof window === "undefined") return;
     try {
       if (sessionStorage.getItem(SEEN_KEY)) return;
     } catch {
       // Private mode can block storage; still show the popup.
     }
-    setOpen(true);
+    const timer = window.setTimeout(() => setOpen(true), OPEN_DELAY_MS);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const close = useCallback(() => {
